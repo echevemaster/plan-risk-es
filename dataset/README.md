@@ -29,6 +29,8 @@ Project descriptions in Latin American Spanish, each paired with its correct pla
 
 > **Read this first.** All 22 texts were written by an LLM (Claude) and no native speaker from each country has reviewed them. They are tidier and more complete than what people usually write. The set is small: use it to compare models, not to train them.
 
+Code, evaluation and a local demo: [github.com/echevemaster/plan-risk-es](https://github.com/echevemaster/plan-risk-es)
+
 ## The task
 
 Given `text`, produce `plan`. The schedule and its risk are not part of the answer: once the plan is right, code can compute the critical path and a Monte Carlo simulation.
