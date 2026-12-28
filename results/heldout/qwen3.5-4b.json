@@ -1,0 +1,1208 @@
+{
+  "model": "qwen3.5:4b",
+  "set": "data/heldout",
+  "rows": [
+    {
+      "id": "book-ar-formal",
+      "country": "AR",
+      "seconds": 16.8,
+      "prediction": {
+        "deadline_days": 65,
+        "tasks": [
+          {
+            "name": "corrección de estilo",
+            "min": 10,
+            "likely": 15,
+            "max": 25,
+            "depends_on": []
+          },
+          {
+            "name": "diseño de tapa",
+            "min": 7,
+            "likely": 10,
+            "max": 20,
+            "depends_on": []
+          },
+          {
+            "name": "maquetación",
+            "min": 8,
+            "likely": 12,
+            "max": 20,
+            "depends_on": [
+              {
+                "task": "corrección de estilo",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "corrección de pruebas",
+            "min": 5,
+            "likely": 8,
+            "max": 13,
+            "depends_on": [
+              {
+                "task": "maquetación",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "trámite del ISBN",
+            "min": 2,
+            "likely": 3,
+            "max": 7,
+            "depends_on": [
+              {
+                "task": "maquetación",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "impresión",
+            "min": 10,
+            "likely": 15,
+            "max": 25,
+            "depends_on": [
+              {
+                "task": "corrección de pruebas",
+                "type": "FF"
+              },
+              {
+                "task": "diseño de tapa",
+                "type": "FF"
+              },
+              {
+                "task": "trámite del ISBN",
+                "type": "FF"
+              }
+            ]
+          },
+          {
+            "name": "campaña de prensa",
+            "min": 5,
+            "likely": 9,
+            "max": 15,
+            "depends_on": [
+              {
+                "task": "impresión",
+                "type": "SS"
+              }
+            ]
+          },
+          {
+            "name": "distribución en librerías",
+            "min": 3,
+            "likely": 5,
+            "max": 10,
+            "depends_on": [
+              {
+                "task": "impresión",
+                "type": "FF"
+              }
+            ]
+          }
+        ]
+      },
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 8,
+        "tasks_predicted": 8,
+        "tasks_found": 8,
+        "durations": 8,
+        "links": 8,
+        "links_predicted": 8,
+        "links_found": 4,
+        "missing": 0,
+        "missing_detected": 0,
+        "invented": 0
+      }
+    },
+    {
+      "id": "cloud-uy-notes-missing",
+      "country": "UY",
+      "seconds": 15.1,
+      "prediction": {
+        "deadline_days": 50,
+        "tasks": [
+          {
+            "name": "Inventario de servidores",
+            "min": 4,
+            "likely": 6,
+            "max": 10,
+            "depends_on": []
+          },
+          {
+            "name": "Preparación del entorno en la nube",
+            "min": 5,
+            "likely": 8,
+            "max": 14,
+            "depends_on": [
+              {
+                "task": "Inventario de servidores",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Plan de reversión",
+            "min": 2,
+            "likely": 3,
+            "max": 5,
+            "depends_on": []
+          },
+          {
+            "name": "Migración piloto con un solo sistema",
+            "min": 3,
+            "likely": 5,
+            "max": 9,
+            "depends_on": [
+              {
+                "task": "Preparación del entorno en la nube",
+                "type": "SS"
+              }
+            ]
+          },
+          {
+            "name": "Migración de datos",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "Migración piloto con un solo sistema",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Pruebas",
+            "min": 5,
+            "likely": 7,
+            "max": 12,
+            "depends_on": [
+              {
+                "task": "Migración de datos",
+                "type": "SS"
+              }
+            ]
+          },
+          {
+            "name": "Capacitación al personal",
+            "min": 3,
+            "likely": 4,
+            "max": 6,
+            "depends_on": []
+          },
+          {
+            "name": "Corte final",
+            "min": 1,
+            "likely": 2,
+            "max": 3,
+            "depends_on": [
+              {
+                "task": "Pruebas",
+                "type": "FF"
+              },
+              {
+                "task": "Capacitación al personal",
+                "type": "FF"
+              },
+              {
+                "task": "Plan de reversión",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      },
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 8,
+        "tasks_predicted": 8,
+        "tasks_found": 8,
+        "durations": 8,
+        "links": 9,
+        "links_predicted": 7,
+        "links_found": 3,
+        "missing": 1,
+        "missing_detected": 1,
+        "invented": 0
+      }
+    },
+    {
+      "id": "documentary-pe-chat",
+      "country": "PE",
+      "seconds": 25.9,
+      "prediction": {
+        "deadline_days": 60,
+        "tasks": [
+          {
+            "name": "investigacion_y_guion",
+            "min": 7,
+            "likely": 10,
+            "max": 16,
+            "depends_on": []
+          },
+          {
+            "name": "permisos_locacion",
+            "min": 4,
+            "likely": 6,
+            "max": 12,
+            "depends_on": [
+              {
+                "task": "investigacion_y_guion",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "alquiler_cameras_equipo_tecnico",
+            "min": 2,
+            "likely": 4,
+            "max": 7,
+            "depends_on": [
+              {
+                "task": "investigacion_y_guion",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "rodaje",
+            "min": 6,
+            "likely": 8,
+            "max": 14,
+            "depends_on": [
+              {
+                "task": "permisos_locacion",
+                "type": "FS"
+              },
+              {
+                "task": "alquiler_cameras_equipo_tecnico",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "edicion",
+            "min": 10,
+            "likely": 15,
+            "max": 25,
+            "depends_on": [
+              {
+                "task": "rodaje",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "mezcla_sonido",
+            "min": 4,
+            "likely": 6,
+            "max": 9,
+            "depends_on": [
+              {
+                "task": "edicion",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "correccion_color",
+            "min": 3,
+            "likely": 4,
+            "max": 8,
+            "depends_on": [
+              {
+                "task": "edicion",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "subtitulos_y_copia_final",
+            "min": 2,
+            "likely": 3,
+            "max": 5,
+            "depends_on": [
+              {
+                "task": "mezcla_sonido",
+                "type": "FS"
+              },
+              {
+                "task": "correccion_color",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      },
+      "score": {
+        "plans": 1,
+        "exact": 1,
+        "deadline": 1,
+        "tasks": 8,
+        "tasks_predicted": 8,
+        "tasks_found": 8,
+        "durations": 8,
+        "links": 9,
+        "links_predicted": 9,
+        "links_found": 9,
+        "missing": 0,
+        "missing_detected": 0,
+        "invented": 0
+      }
+    },
+    {
+      "id": "kitchen-ar-voice-missing",
+      "country": "AR",
+      "seconds": 22.0,
+      "prediction": {
+        "deadline_days": 26,
+        "tasks": [
+          {
+            "name": "Demolición",
+            "min": 2,
+            "likely": 3,
+            "max": 4,
+            "depends_on": []
+          },
+          {
+            "name": "Plomería",
+            "min": 3,
+            "likely": 4,
+            "max": 7,
+            "depends_on": [
+              {
+                "task": "Demolición",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Electricidad",
+            "min": 2,
+            "likely": 3,
+            "max": 5,
+            "depends_on": [
+              {
+                "task": "Demolición",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Marmolería",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "Plomería",
+                "type": "FS"
+              },
+              {
+                "task": "Electricidad",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Azulejos",
+            "min": 2,
+            "likely": 3,
+            "max": 5,
+            "depends_on": [
+              {
+                "task": "Marmolería",
+                "type": "SS"
+              }
+            ]
+          },
+          {
+            "name": "Muebles",
+            "min": 2,
+            "likely": 4,
+            "max": 5,
+            "depends_on": [
+              {
+                "task": "Azulejos",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Pintura",
+            "min": 1,
+            "likely": 2,
+            "max": 3,
+            "depends_on": [
+              {
+                "task": "Muebles",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      },
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 7,
+        "tasks_predicted": 7,
+        "tasks_found": 7,
+        "durations": 7,
+        "links": 7,
+        "links_predicted": 7,
+        "links_found": 6,
+        "missing": 1,
+        "missing_detected": 1,
+        "invented": 0
+      }
+    },
+    {
+      "id": "online-store-co-voice",
+      "country": "CO",
+      "seconds": 23.8,
+      "prediction": {
+        "deadline_days": 24,
+        "tasks": [
+          {
+            "name": "registro_cameracomercio",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": []
+          },
+          {
+            "name": "fotos_productos",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": []
+          },
+          {
+            "name": "diseño_tienda",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": []
+          },
+          {
+            "name": "subir_catalogo",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "fotos_productos",
+                "type": "FS"
+              },
+              {
+                "task": "diseño_tienda",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "activar_pasarela_pagos",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "registro_cameracomercio",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "convenio_transportadora",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "registro_cameracomercio",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "pruebas_compra",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "subir_catalogo",
+                "type": "FS"
+              },
+              {
+                "task": "activar_pasarela_pagos",
+                "type": "FS"
+              },
+              {
+                "task": "convenio_transportadora",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "lanzamiento",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "pruebas_compra",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      },
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 8,
+        "tasks_predicted": 8,
+        "tasks_found": 8,
+        "durations": 0,
+        "links": 8,
+        "links_predicted": 8,
+        "links_found": 8,
+        "missing": 0,
+        "missing_detected": 0,
+        "invented": 0
+      }
+    },
+    {
+      "id": "pool-ar-chat",
+      "country": "AR",
+      "seconds": 24.1,
+      "prediction": {
+        "deadline_days": 29,
+        "tasks": [
+          {
+            "name": "Cavar pozo",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": []
+          },
+          {
+            "name": "Armar hierros",
+            "min": 3,
+            "likely": 4,
+            "max": 7,
+            "depends_on": [
+              {
+                "task": "Cavar pozo",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Hormigonar pileta",
+            "min": 1,
+            "likely": 2,
+            "max": 4,
+            "depends_on": [
+              {
+                "task": "Armar hierros",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Curar hormigón",
+            "min": 7,
+            "likely": 8,
+            "max": 10,
+            "depends_on": [
+              {
+                "task": "Hormigonar pileta",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Revestir con venecitas",
+            "min": 4,
+            "likely": 6,
+            "max": 11,
+            "depends_on": [
+              {
+                "task": "Curar hormigón",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Hacer vereda",
+            "min": 3,
+            "likely": 4,
+            "max": 9,
+            "depends_on": [
+              {
+                "task": "Curar hormigón",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Poner equipo de filtrado",
+            "min": 1,
+            "likely": 2,
+            "max": 3,
+            "depends_on": [
+              {
+                "task": "Hacer vereda",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Llenar y poner en marcha",
+            "min": 1,
+            "likely": 2,
+            "max": 3,
+            "depends_on": [
+              {
+                "task": "Revestir con venecitas",
+                "type": "FS"
+              },
+              {
+                "task": "Poner equipo de filtrado",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      },
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 8,
+        "tasks_predicted": 8,
+        "tasks_found": 7,
+        "durations": 6,
+        "links": 8,
+        "links_predicted": 8,
+        "links_found": 5,
+        "missing": 0,
+        "missing_detected": 0,
+        "invented": 0
+      }
+    },
+    {
+      "id": "race-mx-notes",
+      "country": "MX",
+      "seconds": 23.0,
+      "prediction": {
+        "deadline_days": 52,
+        "tasks": [
+          {
+            "name": "Ruta",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": []
+          },
+          {
+            "name": "Permisos del municipio y Protección Civil",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "Ruta",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Patrocinadores",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": []
+          },
+          {
+            "name": "Inscripciones",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "Permisos del municipio y Protección Civil",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Playeras",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "Patrocinadores",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Voluntarios",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "Inscripciones",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Entrega de kits",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "Inscripciones",
+                "type": "FS"
+              },
+              {
+                "task": "Playeras",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Montaje y carrera",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "Entrega de kits",
+                "type": "FS"
+              },
+              {
+                "task": "Voluntarios",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      },
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 8,
+        "tasks_predicted": 8,
+        "tasks_found": 8,
+        "durations": 0,
+        "links": 8,
+        "links_predicted": 8,
+        "links_found": 7,
+        "missing": 0,
+        "missing_detected": 0,
+        "invented": 0
+      }
+    },
+    {
+      "id": "solar-mx-formal",
+      "country": "MX",
+      "seconds": 28.0,
+      "prediction": {
+        "deadline_days": 48,
+        "tasks": [
+          {
+            "name": "visita_tecnica",
+            "min": 1,
+            "likely": 2,
+            "max": 4,
+            "depends_on": []
+          },
+          {
+            "name": "diseño_y_cotizacion",
+            "min": 3,
+            "likely": 5,
+            "max": 8,
+            "depends_on": [
+              {
+                "task": "visita_tecnica",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "solicitud_proveedores",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "diseño_y_cotizacion",
+                "type": "SS"
+              }
+            ]
+          },
+          {
+            "name": "entrega_proveedores",
+            "min": 6,
+            "likely": 9,
+            "max": 15,
+            "depends_on": [
+              {
+                "task": "solicitud_proveedores",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "montaje_estructura",
+            "min": 2,
+            "likely": 3,
+            "max": 5,
+            "depends_on": [
+              {
+                "task": "diseño_y_cotizacion",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "instalacion_paneles",
+            "min": 2,
+            "likely": 4,
+            "max": 7,
+            "depends_on": [
+              {
+                "task": "entrega_proveedores",
+                "type": "FS"
+              },
+              {
+                "task": "montaje_estructura",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "solicitud_interconexion",
+            "min": 14,
+            "likely": 14,
+            "max": 18,
+            "depends_on": [
+              {
+                "task": "instalacion_paneles",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "cambio_medidor",
+            "min": 3,
+            "likely": 5,
+            "max": 12,
+            "depends_on": [
+              {
+                "task": "solicitud_interconexion",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "encendido_sistema",
+            "min": 1,
+            "likely": 1,
+            "max": 2,
+            "depends_on": [
+              {
+                "task": "cambio_medidor",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      },
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 8,
+        "tasks_predicted": 9,
+        "tasks_found": 7,
+        "durations": 6,
+        "links": 8,
+        "links_predicted": 9,
+        "links_found": 6,
+        "missing": 0,
+        "missing_detected": 0,
+        "invented": 0
+      }
+    },
+    {
+      "id": "wedding-mx-chat-missing",
+      "country": "MX",
+      "seconds": 23.0,
+      "prediction": {
+        "deadline_days": 47,
+        "tasks": [
+          {
+            "name": "lista_invitados",
+            "min": 3,
+            "likely": 5,
+            "max": 8,
+            "depends_on": []
+          },
+          {
+            "name": "apartar_salon",
+            "min": 5,
+            "likely": 10,
+            "max": 18,
+            "depends_on": [
+              {
+                "task": "lista_invitados",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "prueba_menu",
+            "min": 3,
+            "likely": 4,
+            "max": 9,
+            "depends_on": [
+              {
+                "task": "apartar_salon",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "imprimir_invitaciones",
+            "min": 8,
+            "likely": 12,
+            "max": 16,
+            "depends_on": [
+              {
+                "task": "apartar_salon",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "vestido",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": []
+          },
+          {
+            "name": "repartir_invitaciones",
+            "min": 6,
+            "likely": 10,
+            "max": 15,
+            "depends_on": [
+              {
+                "task": "imprimir_invitaciones",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "acomodar_mesas",
+            "min": 2,
+            "likely": 3,
+            "max": 5,
+            "depends_on": [
+              {
+                "task": "repartir_invitaciones",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "montaje_boda",
+            "min": 1,
+            "likely": 2,
+            "max": 3,
+            "depends_on": [
+              {
+                "task": "prueba_menu",
+                "type": "FS"
+              },
+              {
+                "task": "acomodar_mesas",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      },
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 8,
+        "tasks_predicted": 8,
+        "tasks_found": 8,
+        "durations": 8,
+        "links": 8,
+        "links_predicted": 7,
+        "links_found": 7,
+        "missing": 1,
+        "missing_detected": 1,
+        "invented": 0
+      }
+    },
+    {
+      "id": "well-cl-formal-missing",
+      "country": "CL",
+      "seconds": 25.9,
+      "prediction": {
+        "deadline_days": 35,
+        "tasks": [
+          {
+            "name": "traslado de la máquina",
+            "min": 1,
+            "likely": 2,
+            "max": 4,
+            "depends_on": []
+          },
+          {
+            "name": "perforación",
+            "min": 7,
+            "likely": 10,
+            "max": 18,
+            "depends_on": [
+              {
+                "task": "traslado de la máquina",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "entubado",
+            "min": 6,
+            "likely": 8,
+            "max": 14,
+            "depends_on": [
+              {
+                "task": "traslado de la máquina",
+                "type": "SS"
+              },
+              {
+                "task": "perforación",
+                "type": "FF"
+              }
+            ]
+          },
+          {
+            "name": "limpieza del pozo",
+            "min": 1,
+            "likely": 2,
+            "max": 3,
+            "depends_on": [
+              {
+                "task": "entubado",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "prueba de bombeo",
+            "min": 2,
+            "likely": 3,
+            "max": 5,
+            "depends_on": [
+              {
+                "task": "limpieza del pozo",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "envío de muestra",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "prueba de bombeo",
+                "type": "SS"
+              }
+            ]
+          },
+          {
+            "name": "instalación de la bomba",
+            "min": 3,
+            "likely": 4,
+            "max": 7,
+            "depends_on": [
+              {
+                "task": "prueba de bombeo",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "informe y entrega",
+            "min": 1,
+            "likely": 2,
+            "max": 4,
+            "depends_on": [
+              {
+                "task": "envío de muestra",
+                "type": "FF"
+              },
+              {
+                "task": "instalación de la bomba",
+                "type": "FF"
+              }
+            ]
+          }
+        ]
+      },
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 8,
+        "tasks_predicted": 8,
+        "tasks_found": 7,
+        "durations": 7,
+        "links": 9,
+        "links_predicted": 9,
+        "links_found": 5,
+        "missing": 1,
+        "missing_detected": 0,
+        "invented": 0
+      }
+    }
+  ],
+  "total": {
+    "tasks_f1": 0.9559748427672956,
+    "durations": 0.7341772151898734,
+    "dependencies_f1": 0.7407407407407407,
+    "deadline": 1.0,
+    "missing_detected": 0.75,
+    "invented": 0.0,
+    "exact_plans": 0.1
+  }
+}

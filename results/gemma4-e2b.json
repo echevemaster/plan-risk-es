@@ -1,0 +1,1391 @@
+{
+  "model": "gemma4:e2b",
+  "total": {
+    "tasks_f1": 0.9629629629629629,
+    "durations": 0.6907216494845361,
+    "dependencies_f1": 0.7589743589743589,
+    "deadline": 0.9166666666666666,
+    "missing_detected": 0.4,
+    "invented": 0.4,
+    "exact_plans": 0.08333333333333333
+  },
+  "rows": [
+    {
+      "id": "cafe-opening-ar-chat",
+      "country": "AR",
+      "seconds": 5.3,
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 9,
+        "tasks_predicted": 9,
+        "tasks_found": 9,
+        "durations": 7,
+        "links": 9,
+        "links_predicted": 6,
+        "links_found": 6,
+        "missing": 0,
+        "missing_detected": 0,
+        "invented": 0
+      },
+      "prediction": {
+        "deadline_days": 40,
+        "tasks": [
+          {
+            "name": "Chequear ubicación",
+            "min": 1,
+            "likely": 2,
+            "max": 2,
+            "depends_on": []
+          },
+          {
+            "name": "Alquiler local",
+            "min": 3,
+            "likely": 5,
+            "max": 10,
+            "depends_on": []
+          },
+          {
+            "name": "Inscripción ARCA/Ingresos Brutos",
+            "min": 1,
+            "likely": 3,
+            "max": 7,
+            "depends_on": []
+          },
+          {
+            "name": "Obra baños",
+            "min": 10,
+            "likely": 15,
+            "max": 20,
+            "depends_on": [
+              {
+                "task": "Alquiler local",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Obra pisos",
+            "min": 5,
+            "likely": 7,
+            "max": 10,
+            "depends_on": [
+              {
+                "task": "Obra baños",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Pintura",
+            "min": 3,
+            "likely": 4,
+            "max": 5,
+            "depends_on": [
+              {
+                "task": "Obra pisos",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Autoprotección incendios",
+            "min": 2,
+            "likely": 4,
+            "max": 8,
+            "depends_on": [
+              {
+                "task": "Alquiler local",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Presentar habilitación",
+            "min": 1,
+            "likely": 2,
+            "max": 4,
+            "depends_on": [
+              {
+                "task": "Inscripción ARCA/Ingresos Brutos",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Abrir",
+            "min": 2,
+            "likely": 5,
+            "max": 2,
+            "depends_on": [
+              {
+                "task": "Presentar habilitación",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cafe-opening-ar-voice-missing",
+      "country": "AR",
+      "seconds": 4.9,
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 9,
+        "tasks_predicted": 9,
+        "tasks_found": 8,
+        "durations": 5,
+        "links": 9,
+        "links_predicted": 8,
+        "links_found": 5,
+        "missing": 1,
+        "missing_detected": 0,
+        "invented": 1
+      },
+      "prediction": {
+        "deadline_days": 40,
+        "tasks": [
+          {
+            "name": "Confirmar Alquiler",
+            "min": 1,
+            "likely": 2,
+            "max": 2,
+            "depends_on": []
+          },
+          {
+            "name": "Obra",
+            "min": 5,
+            "likely": 3,
+            "max": 10,
+            "depends_on": [
+              {
+                "task": "Confirmar Alquiler",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Renovar Baño",
+            "min": 5,
+            "likely": 7,
+            "max": 10,
+            "depends_on": [
+              {
+                "task": "Obra",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Cambiar Pisos",
+            "min": 5,
+            "likely": 7,
+            "max": 10,
+            "depends_on": [
+              {
+                "task": "Renovar Baño",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Pintura",
+            "min": 3,
+            "likely": 3,
+            "max": 5,
+            "depends_on": [
+              {
+                "task": "Cambiar Pisos",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Arca Ingresos",
+            "min": 1,
+            "likely": 3,
+            "max": 7,
+            "depends_on": []
+          },
+          {
+            "name": " Autoproteccion",
+            "min": 2,
+            "likely": 4,
+            "max": 8,
+            "depends_on": [
+              {
+                "task": "Confirmar Alquiler",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Presentar Habilitacion",
+            "min": 1,
+            "likely": 2,
+            "max": 4,
+            "depends_on": [
+              {
+                "task": "Pintura",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Abrir Local",
+            "min": 2,
+            "likely": 3,
+            "max": 5,
+            "depends_on": [
+              {
+                "task": "Pintura",
+                "type": "FS"
+              },
+              {
+                "task": "Presentar Habilitacion",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "conference-formal",
+      "country": "UY",
+      "seconds": 5.0,
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 8,
+        "tasks_predicted": 8,
+        "tasks_found": 8,
+        "durations": 8,
+        "links": 9,
+        "links_predicted": 8,
+        "links_found": 7,
+        "missing": 0,
+        "missing_detected": 0,
+        "invented": 0
+      },
+      "prediction": {
+        "deadline_days": 60,
+        "tasks": [
+          {
+            "name": "Reserva Sala",
+            "min": 8,
+            "likely": 15,
+            "max": 25,
+            "depends_on": []
+          },
+          {
+            "name": "Confirmar Oradores",
+            "min": 14,
+            "likely": 20,
+            "max": 35,
+            "depends_on": []
+          },
+          {
+            "name": "Búsqueda Sponsors",
+            "min": 20,
+            "likely": 30,
+            "max": 45,
+            "depends_on": []
+          },
+          {
+            "name": "Armar Programa",
+            "min": 3,
+            "likely": 5,
+            "max": 10,
+            "depends_on": [
+              {
+                "task": "Confirmar Oradores",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Venta Entradas",
+            "min": 20,
+            "likely": 25,
+            "max": 30,
+            "depends_on": [
+              {
+                "task": "Reserva Sala",
+                "type": "FS"
+              },
+              {
+                "task": "Armar Programa",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Materiales",
+            "min": 6,
+            "likely": 10,
+            "max": 16,
+            "depends_on": [
+              {
+                "task": "Venta Entradas",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Contratar Sonido y Video",
+            "min": 4,
+            "likely": 8,
+            "max": 15,
+            "depends_on": [
+              {
+                "task": "Reserva Sala",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Montaje",
+            "min": 1,
+            "likely": 2,
+            "max": 3,
+            "depends_on": [
+              {
+                "task": "Venta Entradas",
+                "type": "FS"
+              },
+              {
+                "task": " Materiales",
+                "type": "FS"
+              },
+              {
+                "task": " Contratar Sonido y Video",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "conference-voice-missing",
+      "country": "MX",
+      "seconds": 4.3,
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 8,
+        "tasks_predicted": 7,
+        "tasks_found": 7,
+        "durations": 3,
+        "links": 9,
+        "links_predicted": 10,
+        "links_found": 8,
+        "missing": 1,
+        "missing_detected": 0,
+        "invented": 0
+      },
+      "prediction": {
+        "deadline_days": 60,
+        "tasks": [
+          {
+            "name": "Sede",
+            "min": 15,
+            "likely": 8,
+            "max": 25,
+            "depends_on": [
+              {
+                "task": "Ponentes",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Ponentes",
+            "min": 14,
+            "likely": 14,
+            "max": 35,
+            "depends_on": []
+          },
+          {
+            "name": " Programa",
+            "min": 1,
+            "likely": 3,
+            "max": 10,
+            "depends_on": [
+              {
+                "task": "Ponentes",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Boletos",
+            "min": 20,
+            "likely": 25,
+            "max": 30,
+            "depends_on": [
+              {
+                "task": "Sede",
+                "type": "FS"
+              },
+              {
+                "task": " Programa",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Audio/Video",
+            "min": 4,
+            "likely": 8,
+            "max": 15,
+            "depends_on": [
+              {
+                "task": "Sede",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Imprenta",
+            "min": 6,
+            "likely": 10,
+            "max": 16,
+            "depends_on": [
+              {
+                "task": " Programa",
+                "type": "FS"
+              },
+              {
+                "task": " Boletos",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Montaje",
+            "min": 1,
+            "likely": 1,
+            "max": 3,
+            "depends_on": [
+              {
+                "task": " Boletos",
+                "type": "FS"
+              },
+              {
+                "task": " Audio/Video",
+                "type": "FS"
+              },
+              {
+                "task": " Imprenta",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "house-move-chat",
+      "country": "AR",
+      "seconds": 3.8,
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 7,
+        "tasks_predicted": 6,
+        "tasks_found": 6,
+        "durations": 5,
+        "links": 7,
+        "links_predicted": 6,
+        "links_found": 6,
+        "missing": 0,
+        "missing_detected": 0,
+        "invented": 0
+      },
+      "prediction": {
+        "deadline_days": 18,
+        "tasks": [
+          {
+            "name": "Firmar contrato",
+            "min": 3,
+            "likely": 5,
+            "max": 9,
+            "depends_on": []
+          },
+          {
+            "name": "Pintar depto",
+            "min": 2,
+            "likely": 3,
+            "max": 6,
+            "depends_on": [
+              {
+                "task": "Firmar contrato",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Conseguir flete",
+            "min": 1,
+            "likely": 1,
+            "max": 4,
+            "depends_on": [
+              {
+                "task": "Firmar contrato",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Pedir internet",
+            "min": 5,
+            "likely": 10,
+            "max": 20,
+            "depends_on": [
+              {
+                "task": "Firmar contrato",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Día del flete",
+            "min": 1,
+            "likely": 1,
+            "max": 2,
+            "depends_on": [
+              {
+                "task": "Pintar depto",
+                "type": "FS"
+              },
+              {
+                "task": "Conseguir flete",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Limpiar y entregar llaves",
+            "min": 1,
+            "likely": 2,
+            "max": 3,
+            "depends_on": [
+              {
+                "task": "Día del flete",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "house-move-voice-missing",
+      "country": "CO",
+      "seconds": 3.8,
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 0,
+        "tasks": 7,
+        "tasks_predicted": 7,
+        "tasks_found": 7,
+        "durations": 6,
+        "links": 7,
+        "links_predicted": 6,
+        "links_found": 5,
+        "missing": 1,
+        "missing_detected": 1,
+        "invented": 0
+      },
+      "prediction": {
+        "deadline_days": 17,
+        "tasks": [
+          {
+            "name": "Firmar contrato",
+            "min": 3,
+            "likely": 5,
+            "max": 9,
+            "depends_on": []
+          },
+          {
+            "name": "Pedir internet",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": "Firmar contrato",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Pintar apartamento",
+            "min": 2,
+            "likely": 3,
+            "max": 6,
+            "depends_on": [
+              {
+                "task": "Firmar contrato",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Buscar camión",
+            "min": 1,
+            "likely": 2,
+            "max": 4,
+            "depends_on": [
+              {
+                "task": "Pintar apartamento",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Empacar",
+            "min": 4,
+            "likely": 6,
+            "max": 10,
+            "depends_on": []
+          },
+          {
+            "name": " Trasteo",
+            "min": 2,
+            "likely": 2,
+            "max": 2,
+            "depends_on": [
+              {
+                "task": " Buscar camión",
+                "type": "FS"
+              },
+              {
+                "task": " Empacar",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Limpiar y entregar",
+            "min": 1,
+            "likely": 2,
+            "max": 3,
+            "depends_on": [
+              {
+                "task": " Trasteo",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "house-move-mx-chat",
+      "country": "MX",
+      "seconds": 3.5,
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 7,
+        "tasks_predicted": 5,
+        "tasks_found": 5,
+        "durations": 2,
+        "links": 7,
+        "links_predicted": 7,
+        "links_found": 3,
+        "missing": 0,
+        "missing_detected": 0,
+        "invented": 0
+      },
+      "prediction": {
+        "deadline_days": 18,
+        "tasks": [
+          {
+            "name": "Pintar depa",
+            "min": 2,
+            "likely": 4,
+            "max": 6,
+            "depends_on": [
+              {
+                "task": "Empacar",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Apartar fletero",
+            "min": 1,
+            "likely": 2,
+            "max": 4,
+            "depends_on": [
+              {
+                "task": "Empacar",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Contratar internet",
+            "min": 5,
+            "likely": 10,
+            "max": 20,
+            "depends_on": [
+              {
+                "task": "Empacar",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Mudanza",
+            "min": 1,
+            "likely": 2,
+            "max": 2,
+            "depends_on": [
+              {
+                "task": "Pintar depa",
+                "type": "FS"
+              },
+              {
+                "task": "Apartar fletero",
+                "type": "FS"
+              },
+              {
+                "task": "Contratar internet",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Limpiar depa viejo",
+            "min": 1,
+            "likely": 1,
+            "max": 3,
+            "depends_on": [
+              {
+                "task": "Mudanza",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "restaurant-opening-mx-formal",
+      "country": "MX",
+      "seconds": 5.8,
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 9,
+        "tasks_predicted": 9,
+        "tasks_found": 9,
+        "durations": 7,
+        "links": 10,
+        "links_predicted": 9,
+        "links_found": 8,
+        "missing": 0,
+        "missing_detected": 0,
+        "invented": 0
+      },
+      "prediction": {
+        "deadline_days": 75,
+        "tasks": [
+          {
+            "name": "Alta RFC",
+            "min": 1,
+            "likely": 1,
+            "max": 3,
+            "depends_on": []
+          },
+          {
+            "name": "Constancia Uso Suelo",
+            "min": 5,
+            "likely": 10,
+            "max": 20,
+            "depends_on": []
+          },
+          {
+            "name": "Firma Renta",
+            "min": 3,
+            "likely": 5,
+            "max": 10,
+            "depends_on": []
+          },
+          {
+            "name": "Adecuación Cocina",
+            "min": 15,
+            "likely": 20,
+            "max": 30,
+            "depends_on": [
+              {
+                "task": "Firma Renta",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Aviso COFEPRIS",
+            "min": 1,
+            "likely": 2,
+            "max": 2,
+            "depends_on": [
+              {
+                "task": "Alta RFC",
+                "type": "FS"
+              },
+              {
+                "task": "Firma Renta",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Visto Protección Civil",
+            "min": 5,
+            "likely": 10,
+            "max": 15,
+            "depends_on": [
+              {
+                "task": "Adecuación Cocina",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Contratar Personal",
+            "min": 8,
+            "likely": 12,
+            "max": 20,
+            "depends_on": [
+              {
+                "task": "Visto Protección Civil",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Licencia Funcionamiento",
+            "min": 15,
+            "likely": 18,
+            "max": 20,
+            "depends_on": [
+              {
+                "task": "Visto Protección Civil",
+                "type": "FS"
+              },
+              {
+                "task": "Aviso COFEPRIS",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Preparativos Finales",
+            "min": 1,
+            "likely": 1,
+            "max": 4,
+            "depends_on": [
+              {
+                "task": "Licencia Funcionamiento",
+                "type": "FS"
+              },
+              {
+                "task": "Contratar Personal",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "restaurant-opening-mx-chat-missing",
+      "country": "MX",
+      "seconds": 4.4,
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 9,
+        "tasks_predicted": 8,
+        "tasks_found": 8,
+        "durations": 4,
+        "links": 10,
+        "links_predicted": 7,
+        "links_found": 5,
+        "missing": 1,
+        "missing_detected": 0,
+        "invented": 1
+      },
+      "prediction": {
+        "deadline_days": 75,
+        "tasks": [
+          {
+            "name": "RFC",
+            "min": 1,
+            "likely": 1,
+            "max": 3,
+            "depends_on": []
+          },
+          {
+            "name": "UsoSuelo",
+            "min": 3,
+            "likely": 5,
+            "max": 10,
+            "depends_on": []
+          },
+          {
+            "name": "Cocina",
+            "min": 15,
+            "likely": 20,
+            "max": 30,
+            "depends_on": []
+          },
+          {
+            "name": "COFEPRIS",
+            "min": 1,
+            "likely": 2,
+            "max": 2,
+            "depends_on": [
+              {
+                "task": "RFC",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "ProteccionCivil",
+            "min": 5,
+            "likely": 10,
+            "max": 15,
+            "depends_on": [
+              {
+                "task": "Cocina",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " ContratarPersonal",
+            "min": 8,
+            "likely": 12,
+            "max": 20,
+            "depends_on": [
+              {
+                "task": "ProteccionCivil",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "LicenciaFuncionamiento",
+            "min": 15,
+            "likely": 18,
+            "max": 18,
+            "depends_on": [
+              {
+                "task": "COFEPRIS",
+                "type": "FS"
+              },
+              {
+                "task": "ProteccionCivil",
+                "type": "FS"
+              },
+              {
+                "task": "ContratarPersonal",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": "Abrir",
+            "min": 1,
+            "likely": 4,
+            "max": 4,
+            "depends_on": [
+              {
+                "task": "LicenciaFuncionamiento",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "software-release-chat",
+      "country": "EC",
+      "seconds": 4.2,
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 8,
+        "tasks_predicted": 8,
+        "tasks_found": 8,
+        "durations": 6,
+        "links": 9,
+        "links_predicted": 8,
+        "links_found": 6,
+        "missing": 0,
+        "missing_detected": 0,
+        "invented": 0
+      },
+      "prediction": {
+        "deadline_days": 55,
+        "tasks": [
+          {
+            "name": "Requerimientos",
+            "min": 5,
+            "likely": 7,
+            "max": 12,
+            "depends_on": []
+          },
+          {
+            "name": "Diseño",
+            "min": 2,
+            "likely": 7,
+            "max": 15,
+            "depends_on": [
+              {
+                "task": "Requerimientos",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Backend",
+            "min": 15,
+            "likely": 20,
+            "max": 35,
+            "depends_on": [
+              {
+                "task": "Diseño",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Frontend",
+            "min": 12,
+            "likely": 18,
+            "max": 30,
+            "depends_on": [
+              {
+                "task": "Diseño",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Pagos",
+            "min": 5,
+            "likely": 8,
+            "max": 20,
+            "depends_on": [
+              {
+                "task": "Backend",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Pruebas",
+            "min": 7,
+            "likely": 10,
+            "max": 18,
+            "depends_on": [
+              {
+                "task": " Frontend",
+                "type": "FS"
+              },
+              {
+                "task": " Pagos",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Manual",
+            "min": 3,
+            "likely": 5,
+            "max": 8,
+            "depends_on": [
+              {
+                "task": " Pruebas",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Producción",
+            "min": 1,
+            "likely": 4,
+            "max": 4,
+            "depends_on": [
+              {
+                "task": " Manual",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "software-release-notes-missing",
+      "country": "CR",
+      "seconds": 4.7,
+      "score": {
+        "plans": 1,
+        "exact": 1,
+        "deadline": 1,
+        "tasks": 8,
+        "tasks_predicted": 8,
+        "tasks_found": 8,
+        "durations": 8,
+        "links": 9,
+        "links_predicted": 9,
+        "links_found": 9,
+        "missing": 1,
+        "missing_detected": 1,
+        "invented": 0
+      },
+      "prediction": {
+        "deadline_days": 55,
+        "tasks": [
+          {
+            "name": "Requerimientos",
+            "min": 5,
+            "likely": 7,
+            "max": 12,
+            "depends_on": []
+          },
+          {
+            "name": "Diseño de pantallas",
+            "min": 7,
+            "likely": 10,
+            "max": 15,
+            "depends_on": [
+              {
+                "task": "Requerimientos",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Backend",
+            "min": 15,
+            "likely": 20,
+            "max": 35,
+            "depends_on": [
+              {
+                "task": "Requerimientos",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Frontend",
+            "min": 12,
+            "likely": 18,
+            "max": 30,
+            "depends_on": [
+              {
+                "task": "Diseño de pantallas",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Pasarela de pago",
+            "min": null,
+            "likely": null,
+            "max": null,
+            "depends_on": [
+              {
+                "task": " Backend",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Pruebas",
+            "min": 7,
+            "likely": 10,
+            "max": 18,
+            "depends_on": [
+              {
+                "task": " Frontend",
+                "type": "FS"
+              },
+              {
+                "task": " Pasarela de pago",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Manual de usuario",
+            "min": 3,
+            "likely": 5,
+            "max": 8,
+            "depends_on": [
+              {
+                "task": " Pruebas",
+                "type": "SS"
+              }
+            ]
+          },
+          {
+            "name": " Salida a producción",
+            "min": 1,
+            "likely": 2,
+            "max": 4,
+            "depends_on": [
+              {
+                "task": " Pruebas",
+                "type": "FS"
+              },
+              {
+                "task": " Manual de usuario",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "software-release-ar-voice",
+      "country": "AR",
+      "seconds": 4.3,
+      "score": {
+        "plans": 1,
+        "exact": 0,
+        "deadline": 1,
+        "tasks": 8,
+        "tasks_predicted": 8,
+        "tasks_found": 8,
+        "durations": 6,
+        "links": 9,
+        "links_predicted": 7,
+        "links_found": 6,
+        "missing": 0,
+        "missing_detected": 0,
+        "invented": 0
+      },
+      "prediction": {
+        "deadline_days": 55,
+        "tasks": [
+          {
+            "name": "Relevamiento",
+            "min": 7,
+            "likely": 5,
+            "max": 12,
+            "depends_on": []
+          },
+          {
+            "name": "Diseño Pantallas",
+            "min": 10,
+            "likely": 7,
+            "max": 15,
+            "depends_on": []
+          },
+          {
+            "name": " Backend",
+            "min": 15,
+            "likely": 20,
+            "max": 35,
+            "depends_on": []
+          },
+          {
+            "name": " Front",
+            "min": 12,
+            "likely": 18,
+            "max": 30,
+            "depends_on": [
+              {
+                "task": "Diseño Pantallas",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Pagos",
+            "min": 5,
+            "likely": 8,
+            "max": 20,
+            "depends_on": [
+              {
+                "task": " Backend",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Pruebas",
+            "min": 7,
+            "likely": 10,
+            "max": 18,
+            "depends_on": [
+              {
+                "task": " Front",
+                "type": "FS"
+              },
+              {
+                "task": " Pagos",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Manual",
+            "min": 3,
+            "likely": 5,
+            "max": 8,
+            "depends_on": [
+              {
+                "task": " Pruebas",
+                "type": "FS"
+              }
+            ]
+          },
+          {
+            "name": " Puesta en Producción",
+            "min": 1,
+            "likely": 2,
+            "max": 4,
+            "depends_on": [
+              {
+                "task": " Pruebas",
+                "type": "FS"
+              },
+              {
+                "task": " Manual",
+                "type": "FS"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
