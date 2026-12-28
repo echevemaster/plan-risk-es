@@ -1,0 +1,175 @@
+{
+  "case_id": "cloud-uy",
+  "domain": "software",
+  "context": "Migración de los servidores de una empresa a la nube.",
+  "source": {
+    "name": "Google Cloud and Azure migration guides",
+    "url": "https://cloud.google.com/learn/cloud-migration?hl=es-419",
+    "from_source": [
+      "inventory first, then pilot",
+      "rollback plan ready before the cutover"
+    ],
+    "assumed": [
+      "all other durations and dependencies",
+      "50-day deadline",
+      "durations are working days"
+    ],
+    "omitted": []
+  },
+  "plan": {
+    "deadline_days": 50,
+    "tasks": [
+      {
+        "id": "inventory",
+        "name": "Inventario de servidores",
+        "min": 4,
+        "likely": 6,
+        "max": 10,
+        "depends_on": [],
+        "aliases": [
+          "inventario",
+          "relevamiento"
+        ]
+      },
+      {
+        "id": "environment",
+        "name": "Preparación del entorno en la nube",
+        "min": 5,
+        "likely": 8,
+        "max": 14,
+        "depends_on": [
+          {
+            "task": "inventory",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "entorno",
+          "ambiente",
+          "prepar"
+        ]
+      },
+      {
+        "id": "rollback",
+        "name": "Plan de reversión",
+        "min": 2,
+        "likely": 3,
+        "max": 5,
+        "depends_on": [
+          {
+            "task": "inventory",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "reversion",
+          "rollback",
+          "vuelta atras"
+        ]
+      },
+      {
+        "id": "pilot",
+        "name": "Migración piloto",
+        "min": 3,
+        "likely": 5,
+        "max": 9,
+        "depends_on": [
+          {
+            "task": "environment",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "piloto"
+        ]
+      },
+      {
+        "id": "data",
+        "name": "Migración de datos",
+        "min": 6,
+        "likely": 10,
+        "max": 18,
+        "depends_on": [
+          {
+            "task": "pilot",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "datos",
+          "bases"
+        ]
+      },
+      {
+        "id": "testing",
+        "name": "Pruebas",
+        "min": 5,
+        "likely": 7,
+        "max": 12,
+        "depends_on": [
+          {
+            "task": "data",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "prueba"
+        ]
+      },
+      {
+        "id": "training",
+        "name": "Capacitación",
+        "min": 3,
+        "likely": 4,
+        "max": 6,
+        "depends_on": [
+          {
+            "task": "testing",
+            "type": "SS"
+          }
+        ],
+        "aliases": [
+          "capacit"
+        ]
+      },
+      {
+        "id": "cutover",
+        "name": "Corte final",
+        "min": 1,
+        "likely": 2,
+        "max": 3,
+        "depends_on": [
+          {
+            "task": "testing",
+            "type": "FS"
+          },
+          {
+            "task": "training",
+            "type": "FS"
+          },
+          {
+            "task": "rollback",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "corte",
+          "pasaje",
+          "salida",
+          "produccion"
+        ]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "cloud-uy-notes-missing",
+      "style": "notes",
+      "country": "UY",
+      "author": "llm",
+      "missing": [
+        "data.duration"
+      ]
+    }
+  ]
+}

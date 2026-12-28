@@ -1,0 +1,107 @@
+{
+  "case_id": "house-move",
+  "domain": "moves",
+  "context": "Mudanza de una familia a un departamento alquilado.",
+  "source": {
+    "name": "Written by hand",
+    "url": null,
+    "from_source": [],
+    "assumed": [
+      "everything"
+    ],
+    "omitted": []
+  },
+  "plan": {
+    "deadline_days": 18,
+    "tasks": [
+      {
+        "id": "contract",
+        "name": "Firma del contrato de alquiler",
+        "min": 3,
+        "likely": 5,
+        "max": 9,
+        "depends_on": [],
+        "aliases": ["contrato", "firma"]
+      },
+      {
+        "id": "packing",
+        "name": "Embalaje de las cosas",
+        "min": 4,
+        "likely": 6,
+        "max": 10,
+        "depends_on": [],
+        "aliases": ["embal", "empac", "empaque"]
+      },
+      {
+        "id": "painting",
+        "name": "Pintura del departamento nuevo",
+        "min": 2,
+        "likely": 3,
+        "max": 6,
+        "depends_on": [{"task": "contract", "type": "FS"}],
+        "aliases": ["pint"]
+      },
+      {
+        "id": "movers",
+        "name": "Contratación del flete",
+        "min": 1,
+        "likely": 2,
+        "max": 4,
+        "depends_on": [{"task": "contract", "type": "FS"}],
+        "aliases": ["flete", "camion", "conseguir", "contrata", "apartar", "fletero"]
+      },
+      {
+        "id": "internet",
+        "name": "Instalación de internet",
+        "min": 5,
+        "likely": 10,
+        "max": 20,
+        "depends_on": [{"task": "contract", "type": "FS"}],
+        "aliases": ["internet"]
+      },
+      {
+        "id": "move",
+        "name": "Traslado",
+        "min": 1,
+        "likely": 1,
+        "max": 2,
+        "depends_on": [{"task": "packing", "type": "FS"}, {"task": "painting", "type": "FS"}, {"task": "movers", "type": "FS"}],
+        "aliases": ["trasla", "trasteo", "mudan", "flete", "dia del flete"]
+      },
+      {
+        "id": "handover",
+        "name": "Limpieza y entrega del departamento anterior",
+        "min": 1,
+        "likely": 2,
+        "max": 3,
+        "depends_on": [{"task": "move", "type": "FS"}],
+        "aliases": ["limpi", "entrega", "llave"]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "house-move-chat",
+      "style": "chat",
+      "country": "AR",
+      "author": "llm",
+      "missing": []
+    },
+    {
+      "id": "house-move-voice-missing",
+      "style": "voice",
+      "country": "CO",
+      "author": "llm",
+      "missing": [
+        "internet.duration"
+      ]
+    },
+    {
+      "id": "house-move-mx-chat",
+      "style": "chat",
+      "country": "MX",
+      "author": "llm",
+      "missing": []
+    }
+  ]
+}

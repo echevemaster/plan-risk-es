@@ -1,0 +1,109 @@
+{
+  "case_id": "conference",
+  "domain": "events",
+  "context": "Organización de una conferencia de tecnología. El plazo es hasta tener todo montado.",
+  "source": {
+    "name": "Written by hand",
+    "url": null,
+    "from_source": [],
+    "assumed": [
+      "everything"
+    ],
+    "omitted": []
+  },
+  "plan": {
+    "deadline_days": 60,
+    "tasks": [
+      {
+        "id": "venue",
+        "name": "Reserva del lugar",
+        "min": 8,
+        "likely": 15,
+        "max": 25,
+        "depends_on": [],
+        "aliases": ["sala", "sede", "lugar", "reserva"]
+      },
+      {
+        "id": "speakers",
+        "name": "Confirmación de oradores",
+        "min": 14,
+        "likely": 20,
+        "max": 35,
+        "depends_on": [],
+        "aliases": ["orador", "ponente"]
+      },
+      {
+        "id": "sponsors",
+        "name": "Búsqueda de auspiciantes",
+        "min": 20,
+        "likely": 30,
+        "max": 45,
+        "depends_on": [],
+        "aliases": ["sponsor", "patrocin", "auspici"]
+      },
+      {
+        "id": "program",
+        "name": "Armado del programa",
+        "min": 3,
+        "likely": 5,
+        "max": 10,
+        "depends_on": [{"task": "speakers", "type": "FS"}],
+        "aliases": ["programa"]
+      },
+      {
+        "id": "tickets",
+        "name": "Venta de entradas",
+        "min": 20,
+        "likely": 25,
+        "max": 30,
+        "depends_on": [{"task": "venue", "type": "FS"}, {"task": "program", "type": "FS"}],
+        "aliases": ["entrada", "boleto"]
+      },
+      {
+        "id": "materials",
+        "name": "Impresión de materiales",
+        "min": 6,
+        "likely": 10,
+        "max": 16,
+        "depends_on": [{"task": "program", "type": "FS"}, {"task": "sponsors", "type": "FS"}],
+        "aliases": ["imprenta", "impres", "material", "gafete"]
+      },
+      {
+        "id": "audio_video",
+        "name": "Contratación de sonido y video",
+        "min": 4,
+        "likely": 8,
+        "max": 15,
+        "depends_on": [{"task": "venue", "type": "FS"}],
+        "aliases": ["sonido", "audio", "video"]
+      },
+      {
+        "id": "setup",
+        "name": "Montaje",
+        "min": 1,
+        "likely": 2,
+        "max": 3,
+        "depends_on": [{"task": "tickets", "type": "FS"}, {"task": "materials", "type": "FS"}, {"task": "audio_video", "type": "FS"}],
+        "aliases": ["montaje"]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "conference-formal",
+      "style": "formal",
+      "country": "UY",
+      "author": "llm",
+      "missing": []
+    },
+    {
+      "id": "conference-voice-missing",
+      "style": "voice",
+      "country": "MX",
+      "author": "llm",
+      "missing": [
+        "sponsors.duration"
+      ]
+    }
+  ]
+}

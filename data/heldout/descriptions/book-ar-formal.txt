@@ -1,0 +1,15 @@
+Estimados:
+
+Detallo el plan de publicación del libro. Contamos con 65 días hábiles.
+
+La corrección de estilo demandará 15 días, con un mínimo de 10 y un máximo de 25. El diseño de tapa no depende de ninguna otra tarea: 10 días, entre 7 y 20.
+
+Finalizada la corrección de estilo se realiza la maquetación, estimada en 12 días (entre 8 y 20). Sobre el libro ya maquetado se hace la corrección de pruebas, que lleva 8 días, entre 5 y 13. El trámite del ISBN también requiere la maquetación terminada, porque pide la cantidad de páginas; toma 3 días, entre 2 y 7.
+
+La impresión comienza cuando estén aprobadas las pruebas, la tapa y el ISBN. La imprenta estima 15 días, con un rango de 10 a 25.
+
+La campaña de prensa puede empezar en cuanto empiece la impresión, sin esperar a que termine: 9 días, entre 5 y 15.
+
+La distribución en librerías se inicia con los ejemplares ya impresos y requiere 5 días, entre 3 y 10.
+
+Saludos cordiales.

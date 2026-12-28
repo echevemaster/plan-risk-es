@@ -1,0 +1,177 @@
+{
+  "case_id": "pool-ar",
+  "domain": "construction",
+  "context": "Pileta de hormigón en una casa.",
+  "source": {
+    "name": "Roomix and Infozona pool guides",
+    "url": "https://roomix.ai/blog/pileta-casa-guia-construccion-costos",
+    "from_source": [
+      "order of works",
+      "curing of at least 7 days (general concrete guidance)"
+    ],
+    "assumed": [
+      "all other durations and dependencies",
+      "29-day deadline",
+      "durations are working days"
+    ],
+    "omitted": []
+  },
+  "plan": {
+    "deadline_days": 29,
+    "tasks": [
+      {
+        "id": "excavation",
+        "name": "Excavación",
+        "min": 2,
+        "likely": 3,
+        "max": 6,
+        "depends_on": [],
+        "aliases": [
+          "excav",
+          "pozo",
+          "cavar"
+        ]
+      },
+      {
+        "id": "steel",
+        "name": "Armado de hierros",
+        "min": 3,
+        "likely": 4,
+        "max": 7,
+        "depends_on": [
+          {
+            "task": "excavation",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "hierro",
+          "armado",
+          "armadura"
+        ]
+      },
+      {
+        "id": "concrete",
+        "name": "Hormigonado",
+        "min": 1,
+        "likely": 2,
+        "max": 4,
+        "depends_on": [
+          {
+            "task": "steel",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "hormigon",
+          "colada",
+          "llenado de hormigon"
+        ]
+      },
+      {
+        "id": "curing",
+        "name": "Curado del hormigón",
+        "min": 7,
+        "likely": 8,
+        "max": 10,
+        "depends_on": [
+          {
+            "task": "concrete",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "curado",
+          "secado",
+          "fragu"
+        ]
+      },
+      {
+        "id": "deck",
+        "name": "Vereda perimetral",
+        "min": 3,
+        "likely": 4,
+        "max": 9,
+        "depends_on": [
+          {
+            "task": "curing",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "vereda",
+          "perimetr",
+          "borde"
+        ]
+      },
+      {
+        "id": "lining",
+        "name": "Revestimiento",
+        "min": 4,
+        "likely": 6,
+        "max": 11,
+        "depends_on": [
+          {
+            "task": "curing",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "revest",
+          "venecita",
+          "ceramic"
+        ]
+      },
+      {
+        "id": "filter",
+        "name": "Equipo de filtrado",
+        "min": 1,
+        "likely": 2,
+        "max": 3,
+        "depends_on": [
+          {
+            "task": "deck",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "filtr",
+          "bomba",
+          "equipo"
+        ]
+      },
+      {
+        "id": "filling",
+        "name": "Llenado y puesta en marcha",
+        "min": 1,
+        "likely": 2,
+        "max": 3,
+        "depends_on": [
+          {
+            "task": "lining",
+            "type": "FS"
+          },
+          {
+            "task": "filter",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "puesta en marcha",
+          "llenar",
+          "llenado",
+          "agua"
+        ]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "pool-ar-chat",
+      "style": "chat",
+      "country": "AR",
+      "author": "llm",
+      "missing": []
+    }
+  ]
+}

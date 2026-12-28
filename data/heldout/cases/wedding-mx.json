@@ -1,0 +1,175 @@
+{
+  "case_id": "wedding-mx",
+  "domain": "events",
+  "context": "Boda organizada por la pareja.",
+  "source": {
+    "name": "Bodas.net and Hola wedding calendars",
+    "url": "https://www.bodas.net/articulos/como-planear-vuestra-boda-expres-en-menos-de-tres-meses--c3740",
+    "from_source": [
+      "guest list and venue first, then invitations",
+      "menu tasting after booking the venue"
+    ],
+    "assumed": [
+      "all other durations and dependencies",
+      "47-day deadline",
+      "durations are working days"
+    ],
+    "omitted": []
+  },
+  "plan": {
+    "deadline_days": 47,
+    "tasks": [
+      {
+        "id": "guests",
+        "name": "Lista de invitados",
+        "min": 3,
+        "likely": 5,
+        "max": 8,
+        "depends_on": [],
+        "aliases": [
+          "lista",
+          "invitados"
+        ]
+      },
+      {
+        "id": "venue",
+        "name": "Reserva del salón",
+        "min": 5,
+        "likely": 10,
+        "max": 18,
+        "depends_on": [
+          {
+            "task": "guests",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "salon",
+          "lugar",
+          "jardin"
+        ]
+      },
+      {
+        "id": "menu",
+        "name": "Prueba de menú",
+        "min": 3,
+        "likely": 4,
+        "max": 9,
+        "depends_on": [
+          {
+            "task": "venue",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "menu",
+          "banquete",
+          "comida"
+        ]
+      },
+      {
+        "id": "invitations",
+        "name": "Impresión de invitaciones",
+        "min": 8,
+        "likely": 12,
+        "max": 16,
+        "depends_on": [
+          {
+            "task": "venue",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "invitaciones",
+          "imprimir",
+          "impresion",
+          "imprenta"
+        ]
+      },
+      {
+        "id": "delivery",
+        "name": "Entrega de invitaciones",
+        "min": 6,
+        "likely": 10,
+        "max": 15,
+        "depends_on": [
+          {
+            "task": "invitations",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "entreg",
+          "repart"
+        ]
+      },
+      {
+        "id": "dress",
+        "name": "Vestido",
+        "min": 10,
+        "likely": 20,
+        "max": 30,
+        "depends_on": [],
+        "aliases": [
+          "vestido"
+        ]
+      },
+      {
+        "id": "seating",
+        "name": "Acomodo de mesas",
+        "min": 2,
+        "likely": 3,
+        "max": 5,
+        "depends_on": [
+          {
+            "task": "delivery",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "mesa",
+          "acomod"
+        ]
+      },
+      {
+        "id": "wedding",
+        "name": "Montaje y boda",
+        "min": 1,
+        "likely": 2,
+        "max": 3,
+        "depends_on": [
+          {
+            "task": "menu",
+            "type": "FS"
+          },
+          {
+            "task": "seating",
+            "type": "FS"
+          },
+          {
+            "task": "dress",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "montaje",
+          "montar",
+          "boda",
+          "evento",
+          "decoracion"
+        ]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "wedding-mx-chat-missing",
+      "style": "chat",
+      "country": "MX",
+      "author": "llm",
+      "missing": [
+        "dress.duration"
+      ]
+    }
+  ]
+}

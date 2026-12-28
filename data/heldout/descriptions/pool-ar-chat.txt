@@ -1,0 +1,8 @@
+Hola! Te paso cómo viene lo de la pileta, la idea es tenerla lista en 29 días hábiles
+El pozo lo cavan en 3 días, 2 si el terreno está blando, 6 si llueve
+Cuando está el pozo arman los hierros: 4 días, entre 3 y 7
+Con los hierros armados viene el camión y se hormigona, 2 días, puede ser 1, puede ser 4
+Después hay que dejar curar el hormigón, eso no se apura: 8 días, mínimo 7, máximo 10
+Una vez curado se hacen dos cosas por separado: el revestimiento con venecitas (6 días, de 4 a 11) y la vereda de alrededor (4 días, de 3 a 9)
+El equipo de filtrado lo ponen cuando está la vereda, 2 días, 1 si vienen temprano, 3 como mucho
+Y al final, con las venecitas puestas y el filtro instalado, se llena y se pone en marcha. 2 días, entre 1 y 3

@@ -1,0 +1,9 @@
+Buenos días, les resumo lo del sistema de citas para la clínica 👇
+Nos dieron 55 días hábiles
+Arrancamos con el levantamiento de requerimientos: 7 días, si los doctores nos atienden rápido 5, si no hasta 12
+Con eso listo van en paralelo el diseño de las pantallas y el backend. Diseño dos semanas, puede ser 7 días o 15. Backend 20 días, mínimo 15 y máximo 35, ahí está lo pesado
+El frontend empieza cuando el diseño esté aprobado, unos 18 días (de 12 a 30)
+El botón de pagos necesita el backend terminado, son 8 días pero depende del banco, he visto 5 y también he visto 20
+Pruebas solo cuando esté el frontend y también los pagos. 10 días, entre 7 y 18
+El manual lo vamos escribiendo desde que empiecen las pruebas, no antes. 5 días, entre 3 y 8
+Y la salida a producción, 2 días, puede ser 1 o 4, ya con las pruebas cerradas y el manual entregado

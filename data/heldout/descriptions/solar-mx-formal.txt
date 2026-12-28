@@ -1,0 +1,15 @@
+Buenas tardes, ingeniero:
+
+Le resumo el proyecto de paneles solares para la casa. El cliente nos da 48 días hábiles.
+
+Primero se hace la visita técnica: 2 días, mínimo 1 y máximo 4. Con los datos de la visita preparamos el diseño y la cotización, 5 días, entre 3 y 8.
+
+Una vez aprobado el diseño se piden los paneles y el inversor; el proveedor los entrega en 9 días, aunque ha tardado desde 6 hasta 15. También con el diseño aprobado se monta la estructura en la azotea, 3 días, entre 2 y 5.
+
+La instalación de los paneles requiere el equipo entregado y la estructura montada. Son 4 días, entre 2 y 7.
+
+Ya instalados, se ingresa la solicitud del contrato de interconexión ante CFE. Responden en un plazo de 13 a 18 días hábiles; calculamos 14. Con el contrato firmado, CFE acude a cambiar el medidor: 5 días, entre 3 y 12.
+
+El encendido del sistema se hace con el medidor nuevo y toma 1 día, 2 a lo mucho.
+
+Saludos.

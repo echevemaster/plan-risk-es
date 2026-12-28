@@ -1,0 +1,116 @@
+{
+  "case_id": "software-release",
+  "domain": "software",
+  "context": "Sistema de turnos en línea con pagos para una clínica.",
+  "source": {
+    "name": "Written by hand",
+    "url": null,
+    "from_source": [],
+    "assumed": [
+      "everything"
+    ],
+    "omitted": []
+  },
+  "plan": {
+    "deadline_days": 55,
+    "tasks": [
+      {
+        "id": "requirements",
+        "name": "Relevamiento de requisitos",
+        "min": 5,
+        "likely": 7,
+        "max": 12,
+        "depends_on": [],
+        "aliases": ["requerimiento", "requisito", "relevamiento", "levantamiento", "reqs"]
+      },
+      {
+        "id": "design",
+        "name": "Diseño de pantallas",
+        "min": 7,
+        "likely": 10,
+        "max": 15,
+        "depends_on": [{"task": "requirements", "type": "FS"}],
+        "aliases": ["disen", "design", "pantalla"]
+      },
+      {
+        "id": "backend",
+        "name": "Desarrollo del backend",
+        "min": 15,
+        "likely": 20,
+        "max": 35,
+        "depends_on": [{"task": "requirements", "type": "FS"}],
+        "aliases": ["back"]
+      },
+      {
+        "id": "frontend",
+        "name": "Desarrollo del frontend",
+        "min": 12,
+        "likely": 18,
+        "max": 30,
+        "depends_on": [{"task": "design", "type": "FS"}],
+        "aliases": ["front"]
+      },
+      {
+        "id": "payments",
+        "name": "Integración con la pasarela de pagos",
+        "min": 5,
+        "likely": 8,
+        "max": 20,
+        "depends_on": [{"task": "backend", "type": "FS"}],
+        "aliases": ["pago", "pasarela"]
+      },
+      {
+        "id": "testing",
+        "name": "Pruebas",
+        "min": 7,
+        "likely": 10,
+        "max": 18,
+        "depends_on": [{"task": "frontend", "type": "FS"}, {"task": "payments", "type": "FS"}],
+        "aliases": ["prueba", "testing"]
+      },
+      {
+        "id": "manual",
+        "name": "Manual de uso",
+        "min": 3,
+        "likely": 5,
+        "max": 8,
+        "depends_on": [{"task": "testing", "type": "SS"}],
+        "aliases": ["manual"]
+      },
+      {
+        "id": "launch",
+        "name": "Puesta en producción",
+        "min": 1,
+        "likely": 2,
+        "max": 4,
+        "depends_on": [{"task": "testing", "type": "FS"}, {"task": "manual", "type": "FS"}],
+        "aliases": ["produccion", "lanzamiento", "salida"]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "software-release-chat",
+      "style": "chat",
+      "country": "EC",
+      "author": "llm",
+      "missing": []
+    },
+    {
+      "id": "software-release-notes-missing",
+      "style": "notes",
+      "country": "CR",
+      "author": "llm",
+      "missing": [
+        "payments.duration"
+      ]
+    },
+    {
+      "id": "software-release-ar-voice",
+      "style": "voice",
+      "country": "AR",
+      "author": "llm",
+      "missing": []
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "case_id": "solar-mx",
+  "domain": "construction",
+  "context": "Paneles solares en una casa con contrato de CFE.",
+  "source": {
+    "name": "N+ on the CFE interconnection contract",
+    "url": "https://www.nmas.com.mx/nacional/como-solicitar-contrato-cfe-paneles-solares-para-ahorrar-recibo-luz-requisitos/",
+    "from_source": [
+      "CFE answer in 13 to 18 working days",
+      "bidirectional meter installed by CFE at the end"
+    ],
+    "assumed": [
+      "all other durations and dependencies",
+      "48-day deadline",
+      "durations are working days"
+    ],
+    "omitted": []
+  },
+  "plan": {
+    "deadline_days": 48,
+    "tasks": [
+      {
+        "id": "visit",
+        "name": "Visita técnica",
+        "min": 1,
+        "likely": 2,
+        "max": 4,
+        "depends_on": [],
+        "aliases": [
+          "visita"
+        ]
+      },
+      {
+        "id": "design",
+        "name": "Diseño y cotización",
+        "min": 3,
+        "likely": 5,
+        "max": 8,
+        "depends_on": [
+          {
+            "task": "visit",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "disen",
+          "cotiz",
+          "proyecto"
+        ]
+      },
+      {
+        "id": "purchase",
+        "name": "Compra de paneles e inversor",
+        "min": 6,
+        "likely": 9,
+        "max": 15,
+        "depends_on": [
+          {
+            "task": "design",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "compra",
+          "inversor",
+          "pedido",
+          "equipo"
+        ]
+      },
+      {
+        "id": "structure",
+        "name": "Montaje de la estructura",
+        "min": 2,
+        "likely": 3,
+        "max": 5,
+        "depends_on": [
+          {
+            "task": "design",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "estructura",
+          "base",
+          "soporte"
+        ]
+      },
+      {
+        "id": "panels",
+        "name": "Instalación de paneles",
+        "min": 2,
+        "likely": 4,
+        "max": 7,
+        "depends_on": [
+          {
+            "task": "purchase",
+            "type": "FS"
+          },
+          {
+            "task": "structure",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "instala",
+          "coloca",
+          "panel"
+        ]
+      },
+      {
+        "id": "contract",
+        "name": "Contrato de interconexión con CFE",
+        "min": 13,
+        "likely": 14,
+        "max": 18,
+        "depends_on": [
+          {
+            "task": "panels",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "interconex",
+          "contrato",
+          "cfe",
+          "tramite"
+        ]
+      },
+      {
+        "id": "meter",
+        "name": "Cambio de medidor",
+        "min": 3,
+        "likely": 5,
+        "max": 12,
+        "depends_on": [
+          {
+            "task": "contract",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "medidor"
+        ]
+      },
+      {
+        "id": "startup",
+        "name": "Encendido del sistema",
+        "min": 1,
+        "likely": 1,
+        "max": 2,
+        "depends_on": [
+          {
+            "task": "meter",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "encend",
+          "arranque",
+          "puesta en marcha",
+          "prender",
+          "operacion"
+        ]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "solar-mx-formal",
+      "style": "formal",
+      "country": "MX",
+      "author": "llm",
+      "missing": []
+    }
+  ]
+}

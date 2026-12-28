@@ -1,0 +1,175 @@
+{
+  "case_id": "documentary-pe",
+  "domain": "events",
+  "context": "Cortometraje documental independiente.",
+  "source": {
+    "name": "UNAM documentary production guide",
+    "url": "https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000781585/3/0781585.pdf",
+    "from_source": [
+      "research, permits and crew before shooting",
+      "sound and colour after editing"
+    ],
+    "assumed": [
+      "all other durations and dependencies",
+      "60-day deadline",
+      "durations are working days"
+    ],
+    "omitted": []
+  },
+  "plan": {
+    "deadline_days": 60,
+    "tasks": [
+      {
+        "id": "research",
+        "name": "Investigación y guion",
+        "min": 7,
+        "likely": 10,
+        "max": 16,
+        "depends_on": [],
+        "aliases": [
+          "investig",
+          "guion"
+        ]
+      },
+      {
+        "id": "permits",
+        "name": "Permisos de locación",
+        "min": 4,
+        "likely": 6,
+        "max": 12,
+        "depends_on": [
+          {
+            "task": "research",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "permiso",
+          "locacion"
+        ]
+      },
+      {
+        "id": "crew",
+        "name": "Equipo técnico y cámaras",
+        "min": 2,
+        "likely": 4,
+        "max": 7,
+        "depends_on": [
+          {
+            "task": "research",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "camara",
+          "equipo",
+          "alquil"
+        ]
+      },
+      {
+        "id": "shooting",
+        "name": "Rodaje",
+        "min": 6,
+        "likely": 8,
+        "max": 14,
+        "depends_on": [
+          {
+            "task": "permits",
+            "type": "FS"
+          },
+          {
+            "task": "crew",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "rodaje",
+          "grab",
+          "filma"
+        ]
+      },
+      {
+        "id": "editing",
+        "name": "Montaje",
+        "min": 10,
+        "likely": 15,
+        "max": 25,
+        "depends_on": [
+          {
+            "task": "shooting",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "montaje",
+          "edicion",
+          "editar"
+        ]
+      },
+      {
+        "id": "sound",
+        "name": "Mezcla de sonido",
+        "min": 4,
+        "likely": 6,
+        "max": 9,
+        "depends_on": [
+          {
+            "task": "editing",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "sonido",
+          "audio"
+        ]
+      },
+      {
+        "id": "colour",
+        "name": "Corrección de color",
+        "min": 3,
+        "likely": 4,
+        "max": 8,
+        "depends_on": [
+          {
+            "task": "editing",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "color"
+        ]
+      },
+      {
+        "id": "master",
+        "name": "Subtítulos y copia final",
+        "min": 2,
+        "likely": 3,
+        "max": 5,
+        "depends_on": [
+          {
+            "task": "sound",
+            "type": "FS"
+          },
+          {
+            "task": "colour",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "subtitul",
+          "copia",
+          "master"
+        ]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "documentary-pe-chat",
+      "style": "chat",
+      "country": "PE",
+      "author": "llm",
+      "missing": []
+    }
+  ]
+}

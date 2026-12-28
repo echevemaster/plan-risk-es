@@ -1,0 +1,172 @@
+{
+  "case_id": "online-store-co",
+  "domain": "software",
+  "context": "Tienda en línea de una marca pequeña.",
+  "source": {
+    "name": "Shopify and Tiendanube guides for Colombia",
+    "url": "https://www.shopify.com/es/blog/como-vender-por-internet-en-colombia",
+    "from_source": [
+      "registration needed before receiving payments",
+      "photos and catalogue before launch"
+    ],
+    "assumed": [
+      "all other durations and dependencies",
+      "24-day deadline",
+      "durations are working days"
+    ],
+    "omitted": []
+  },
+  "plan": {
+    "deadline_days": 24,
+    "tasks": [
+      {
+        "id": "registration",
+        "name": "Registro en la Cámara de Comercio",
+        "min": 2,
+        "likely": 3,
+        "max": 6,
+        "depends_on": [],
+        "aliases": [
+          "camara",
+          "registro",
+          "rut",
+          "nit"
+        ]
+      },
+      {
+        "id": "photos",
+        "name": "Fotos de los productos",
+        "min": 3,
+        "likely": 5,
+        "max": 9,
+        "depends_on": [],
+        "aliases": [
+          "foto"
+        ]
+      },
+      {
+        "id": "storefront",
+        "name": "Diseño de la tienda",
+        "min": 5,
+        "likely": 7,
+        "max": 12,
+        "depends_on": [],
+        "aliases": [
+          "disen",
+          "plantilla",
+          "pagina"
+        ]
+      },
+      {
+        "id": "catalogue",
+        "name": "Carga del catálogo",
+        "min": 3,
+        "likely": 4,
+        "max": 8,
+        "depends_on": [
+          {
+            "task": "photos",
+            "type": "FS"
+          },
+          {
+            "task": "storefront",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "catalogo",
+          "carga",
+          "subir",
+          "productos"
+        ]
+      },
+      {
+        "id": "payments",
+        "name": "Pasarela de pagos",
+        "min": 4,
+        "likely": 6,
+        "max": 15,
+        "depends_on": [
+          {
+            "task": "registration",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "pago",
+          "pasarela"
+        ]
+      },
+      {
+        "id": "shipping",
+        "name": "Convenio de envíos",
+        "min": 2,
+        "likely": 3,
+        "max": 5,
+        "depends_on": [
+          {
+            "task": "registration",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "envio",
+          "transportadora",
+          "domicilio"
+        ]
+      },
+      {
+        "id": "testing",
+        "name": "Pruebas de compra",
+        "min": 2,
+        "likely": 3,
+        "max": 7,
+        "depends_on": [
+          {
+            "task": "catalogue",
+            "type": "FS"
+          },
+          {
+            "task": "payments",
+            "type": "FS"
+          },
+          {
+            "task": "shipping",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "prueba"
+        ]
+      },
+      {
+        "id": "launch",
+        "name": "Lanzamiento",
+        "min": 1,
+        "likely": 1,
+        "max": 2,
+        "depends_on": [
+          {
+            "task": "testing",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "lanza",
+          "publica",
+          "abrir",
+          "salida"
+        ]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "online-store-co-voice",
+      "style": "voice",
+      "country": "CO",
+      "author": "llm",
+      "missing": []
+    }
+  ]
+}

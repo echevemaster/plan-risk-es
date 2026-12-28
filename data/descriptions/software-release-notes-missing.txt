@@ -1,0 +1,12 @@
+Minuta: sistema de citas en línea con pagos, clínica
+
+Plazo acordado: 55 días hábiles.
+
+1. Requerimientos. Una semana y dos días (7 días). Rango de 5 a 12. No depende de nada.
+2. Diseño de pantallas. 10 días, entre 7 y 15. Después de requerimientos.
+3. Backend. 20 días, entre 15 y 35. También después de requerimientos, no ocupa esperar el diseño.
+4. Frontend. 18 días, de 12 a 30. Empieza con el diseño terminado.
+5. Pasarela de pago. Va después del backend. El banco no ha dado fecha para las credenciales, así que no se estimó. Pendiente.
+6. Pruebas. 10 días, entre 7 y 18. Ocupan frontend y pasarela listos.
+7. Manual de usuario. 5 días, entre 3 y 8. Se puede ir haciendo a partir de que arranquen las pruebas.
+8. Salida a producción. 2 días, mínimo 1, máximo 4. Con pruebas y manual terminados.

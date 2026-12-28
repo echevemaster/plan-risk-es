@@ -1,0 +1,169 @@
+{
+  "case_id": "book-ar",
+  "domain": "publishing",
+  "context": "Publicación de un libro en una editorial chica.",
+  "source": {
+    "name": "EDIFYL editorial guide and argentina.gob.ar",
+    "url": "https://www.argentina.gob.ar/registrar-la-edicion-de-un-libro-o-libro-electronico",
+    "from_source": [
+      "proof correction after layout",
+      "ISBN obtained before printing"
+    ],
+    "assumed": [
+      "all other durations and dependencies",
+      "65-day deadline",
+      "durations are working days"
+    ],
+    "omitted": []
+  },
+  "plan": {
+    "deadline_days": 65,
+    "tasks": [
+      {
+        "id": "editing",
+        "name": "Corrección de estilo",
+        "min": 10,
+        "likely": 15,
+        "max": 25,
+        "depends_on": [],
+        "aliases": [
+          "estilo"
+        ]
+      },
+      {
+        "id": "cover",
+        "name": "Diseño de tapa",
+        "min": 7,
+        "likely": 10,
+        "max": 20,
+        "depends_on": [],
+        "aliases": [
+          "tapa",
+          "portada",
+          "cubierta"
+        ]
+      },
+      {
+        "id": "layout",
+        "name": "Maquetación",
+        "min": 8,
+        "likely": 12,
+        "max": 20,
+        "depends_on": [
+          {
+            "task": "editing",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "maquet",
+          "diagram",
+          "armado de interior"
+        ]
+      },
+      {
+        "id": "proofs",
+        "name": "Corrección de pruebas",
+        "min": 5,
+        "likely": 8,
+        "max": 13,
+        "depends_on": [
+          {
+            "task": "layout",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "prueba",
+          "galera"
+        ]
+      },
+      {
+        "id": "isbn",
+        "name": "Trámite del ISBN",
+        "min": 2,
+        "likely": 3,
+        "max": 7,
+        "depends_on": [
+          {
+            "task": "layout",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "isbn"
+        ]
+      },
+      {
+        "id": "printing",
+        "name": "Impresión",
+        "min": 10,
+        "likely": 15,
+        "max": 25,
+        "depends_on": [
+          {
+            "task": "proofs",
+            "type": "FS"
+          },
+          {
+            "task": "cover",
+            "type": "FS"
+          },
+          {
+            "task": "isbn",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "impres",
+          "imprenta",
+          "imprim"
+        ]
+      },
+      {
+        "id": "press",
+        "name": "Campaña de prensa",
+        "min": 5,
+        "likely": 9,
+        "max": 15,
+        "depends_on": [
+          {
+            "task": "printing",
+            "type": "SS"
+          }
+        ],
+        "aliases": [
+          "prensa",
+          "campana",
+          "difusion"
+        ]
+      },
+      {
+        "id": "distribution",
+        "name": "Distribución en librerías",
+        "min": 3,
+        "likely": 5,
+        "max": 10,
+        "depends_on": [
+          {
+            "task": "printing",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "distrib",
+          "librer"
+        ]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "book-ar-formal",
+      "style": "formal",
+      "country": "AR",
+      "author": "llm",
+      "missing": []
+    }
+  ]
+}

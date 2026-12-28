@@ -1,0 +1,129 @@
+{
+  "case_id": "restaurant-opening-mx",
+  "domain": "paperwork",
+  "context": "Apertura de un restaurante pequeño en México, sin venta de alcohol.",
+  "source": {
+    "name": "Milenio and Elyex permit guides",
+    "url": "https://amp.milenio.com/comunidad/tramites-y-permisos-para-abrir-un-local-en-tamaulipas",
+    "from_source": [
+      "permit steps",
+      "operating licence comes last",
+      "operating licence: 15 to 20 working days (Milenio, Tamaulipas)",
+      "RFC: can be done in one day (Elyex, 2023)"
+    ],
+    "assumed": [
+      "all other durations",
+      "likely values",
+      "75-day deadline",
+      "all other dependencies"
+    ],
+    "omitted": [
+      "company constitution and bank account: the owner operates as an individual",
+      "alcohol licence"
+    ]
+  },
+  "plan": {
+    "deadline_days": 75,
+    "tasks": [
+      {
+        "id": "rfc",
+        "name": "Alta en el RFC",
+        "min": 1,
+        "likely": 1,
+        "max": 3,
+        "depends_on": [],
+        "aliases": ["rfc"]
+      },
+      {
+        "id": "land_use",
+        "name": "Constancia de uso de suelo",
+        "min": 5,
+        "likely": 10,
+        "max": 20,
+        "depends_on": [],
+        "aliases": ["uso de suelo"]
+      },
+      {
+        "id": "lease",
+        "name": "Renta del local",
+        "min": 3,
+        "likely": 5,
+        "max": 10,
+        "depends_on": [{"task": "land_use", "type": "FS"}],
+        "aliases": ["renta"]
+      },
+      {
+        "id": "kitchen",
+        "name": "Adecuación de la cocina",
+        "min": 15,
+        "likely": 20,
+        "max": 30,
+        "depends_on": [{"task": "lease", "type": "FS"}],
+        "aliases": ["cocina"]
+      },
+      {
+        "id": "health_notice",
+        "name": "Aviso de funcionamiento ante COFEPRIS",
+        "min": 1,
+        "likely": 1,
+        "max": 2,
+        "depends_on": [{"task": "rfc", "type": "FS"}, {"task": "lease", "type": "FS"}],
+        "aliases": ["cofepris", "aviso"]
+      },
+      {
+        "id": "civil_protection",
+        "name": "Visto bueno de Protección Civil",
+        "min": 5,
+        "likely": 10,
+        "max": 15,
+        "depends_on": [{"task": "kitchen", "type": "FS"}],
+        "aliases": ["proteccion civil", "visto pc"]
+      },
+      {
+        "id": "hiring",
+        "name": "Contratación y capacitación del personal",
+        "min": 8,
+        "likely": 12,
+        "max": 20,
+        "depends_on": [{"task": "kitchen", "type": "FS"}],
+        "aliases": ["contrat", "capacit", "personal"]
+      },
+      {
+        "id": "licence",
+        "name": "Licencia de funcionamiento",
+        "min": 15,
+        "likely": 18,
+        "max": 20,
+        "depends_on": [{"task": "civil_protection", "type": "FS"}, {"task": "health_notice", "type": "FS"}],
+        "aliases": ["licencia"]
+      },
+      {
+        "id": "opening",
+        "name": "Preparativos finales y apertura",
+        "min": 1,
+        "likely": 2,
+        "max": 4,
+        "depends_on": [{"task": "licence", "type": "FS"}, {"task": "hiring", "type": "FS"}],
+        "aliases": ["apertura", "preparativ", "abrir"]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "restaurant-opening-mx-formal",
+      "style": "formal",
+      "country": "MX",
+      "author": "llm",
+      "missing": []
+    },
+    {
+      "id": "restaurant-opening-mx-chat-missing",
+      "style": "chat",
+      "country": "MX",
+      "author": "llm",
+      "missing": [
+        "land_use.duration"
+      ]
+    }
+  ]
+}

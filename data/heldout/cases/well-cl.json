@@ -1,0 +1,175 @@
+{
+  "case_id": "well-cl",
+  "domain": "construction",
+  "context": "Pozo de agua para un predio agrícola.",
+  "source": {
+    "name": "INDAP pumping test annex",
+    "url": "https://www.indap.gob.cl/sites/default/files/2023-05/ANEXO%2011.%20PRUEBA%20DE%20BOMBEO.pdf",
+    "from_source": [
+      "casing advances during drilling",
+      "pumping test of at least 24 hours"
+    ],
+    "assumed": [
+      "all other durations and dependencies",
+      "35-day deadline",
+      "durations are working days"
+    ],
+    "omitted": []
+  },
+  "plan": {
+    "deadline_days": 35,
+    "tasks": [
+      {
+        "id": "rig",
+        "name": "Traslado de la máquina",
+        "min": 1,
+        "likely": 2,
+        "max": 4,
+        "depends_on": [],
+        "aliases": [
+          "traslado",
+          "maquina",
+          "instalacion de faena"
+        ]
+      },
+      {
+        "id": "drilling",
+        "name": "Perforación",
+        "min": 7,
+        "likely": 10,
+        "max": 18,
+        "depends_on": [
+          {
+            "task": "rig",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "perfora"
+        ]
+      },
+      {
+        "id": "casing",
+        "name": "Entubado",
+        "min": 6,
+        "likely": 8,
+        "max": 14,
+        "depends_on": [
+          {
+            "task": "rig",
+            "type": "FS"
+          },
+          {
+            "task": "drilling",
+            "type": "FF"
+          }
+        ],
+        "aliases": [
+          "entub",
+          "encamis"
+        ]
+      },
+      {
+        "id": "cleaning",
+        "name": "Limpieza del pozo",
+        "min": 1,
+        "likely": 2,
+        "max": 3,
+        "depends_on": [
+          {
+            "task": "casing",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "limpieza",
+          "desarrollo"
+        ]
+      },
+      {
+        "id": "pumping",
+        "name": "Prueba de bombeo",
+        "min": 2,
+        "likely": 3,
+        "max": 5,
+        "depends_on": [
+          {
+            "task": "cleaning",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "bombeo",
+          "aforo"
+        ]
+      },
+      {
+        "id": "analysis",
+        "name": "Análisis de agua",
+        "min": 5,
+        "likely": 8,
+        "max": 15,
+        "depends_on": [
+          {
+            "task": "pumping",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "analisis",
+          "laboratorio"
+        ]
+      },
+      {
+        "id": "pump",
+        "name": "Instalación de la bomba",
+        "min": 3,
+        "likely": 4,
+        "max": 7,
+        "depends_on": [
+          {
+            "task": "pumping",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "instalacion de la bomba",
+          "bomba",
+          "tablero"
+        ]
+      },
+      {
+        "id": "handover",
+        "name": "Informe y entrega",
+        "min": 1,
+        "likely": 2,
+        "max": 4,
+        "depends_on": [
+          {
+            "task": "analysis",
+            "type": "FS"
+          },
+          {
+            "task": "pump",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "informe",
+          "entrega"
+        ]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "well-cl-formal-missing",
+      "style": "formal",
+      "country": "CL",
+      "author": "llm",
+      "missing": [
+        "analysis.duration"
+      ]
+    }
+  ]
+}

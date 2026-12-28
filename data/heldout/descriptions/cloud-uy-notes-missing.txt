@@ -1,0 +1,12 @@
+Migración a la nube - minuta
+
+Plazo: 50 días hábiles.
+
+1) Inventario de servidores. 6 días, entre 4 y 10. Es el punto de partida.
+2) Preparación del entorno en la nube. 8 días, entre 5 y 14. Necesita el inventario terminado.
+3) Plan de reversión. 3 días, entre 2 y 5. También sale del inventario, no espera al entorno.
+4) Migración piloto con un solo sistema. 5 días, entre 3 y 9. Cuando el entorno esté pronto.
+5) Migración de datos. Después del piloto. Duración a definir: el proveedor no contestó cuánto pesa la base.
+6) Pruebas. 7 días, entre 5 y 12. Con los datos ya migrados.
+7) Capacitación al personal. 4 días, entre 3 y 6. Puede arrancar a la vez que arranquen las pruebas.
+8) Corte final. 2 días, entre 1 y 3. Requiere pruebas y capacitación terminadas y el plan de reversión aprobado.

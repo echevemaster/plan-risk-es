@@ -1,0 +1,157 @@
+{
+  "case_id": "kitchen-ar",
+  "domain": "construction",
+  "context": "Reforma de la cocina de un departamento.",
+  "source": {
+    "name": "Servidos and Tanda Casa kitchen guides",
+    "url": "https://servidos.ar/blog/renovar-cocina-sin-obra-por-donde-empezar",
+    "from_source": [
+      "worktop before tiles, fronts after tiles (Servidos)",
+      "demolition 2-4 days, cabinets 2-5 days, worktop 5-10 days (Tanda Casa, Mexico)"
+    ],
+    "assumed": [
+      "all other durations and dependencies",
+      "26-day deadline",
+      "durations are working days"
+    ],
+    "omitted": []
+  },
+  "plan": {
+    "deadline_days": 26,
+    "tasks": [
+      {
+        "id": "demolition",
+        "name": "Demolición",
+        "min": 2,
+        "likely": 3,
+        "max": 4,
+        "depends_on": [],
+        "aliases": [
+          "demol",
+          "picar",
+          "romper",
+          "tirar"
+        ]
+      },
+      {
+        "id": "plumbing",
+        "name": "Plomería",
+        "min": 3,
+        "likely": 4,
+        "max": 7,
+        "depends_on": [
+          {
+            "task": "demolition",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "plom",
+          "cano",
+          "caner"
+        ]
+      },
+      {
+        "id": "electricity",
+        "name": "Electricidad",
+        "min": 2,
+        "likely": 3,
+        "max": 5,
+        "depends_on": [
+          {
+            "task": "demolition",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "electr",
+          "cable"
+        ]
+      },
+      {
+        "id": "worktop",
+        "name": "Mesada",
+        "min": 5,
+        "likely": 8,
+        "max": 10,
+        "depends_on": [
+          {
+            "task": "plumbing",
+            "type": "FS"
+          },
+          {
+            "task": "electricity",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "mesada",
+          "marmol"
+        ]
+      },
+      {
+        "id": "tiles",
+        "name": "Azulejos",
+        "min": 2,
+        "likely": 3,
+        "max": 5,
+        "depends_on": [
+          {
+            "task": "worktop",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "azulej",
+          "revest",
+          "ceramic"
+        ]
+      },
+      {
+        "id": "cabinets",
+        "name": "Muebles",
+        "min": 2,
+        "likely": 4,
+        "max": 5,
+        "depends_on": [
+          {
+            "task": "tiles",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "mueble",
+          "alacena",
+          "frente"
+        ]
+      },
+      {
+        "id": "painting",
+        "name": "Pintura",
+        "min": 1,
+        "likely": 2,
+        "max": 3,
+        "depends_on": [
+          {
+            "task": "cabinets",
+            "type": "FS"
+          }
+        ],
+        "aliases": [
+          "pint"
+        ]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "kitchen-ar-voice-missing",
+      "style": "voice",
+      "country": "AR",
+      "author": "llm",
+      "missing": [
+        "worktop.duration"
+      ]
+    }
+  ]
+}

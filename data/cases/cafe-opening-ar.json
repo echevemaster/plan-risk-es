@@ -1,0 +1,130 @@
+{
+  "case_id": "cafe-opening-ar",
+  "domain": "paperwork",
+  "context": "Apertura de un café en la Ciudad de Buenos Aires. El plazo es hasta abrir con la habilitación provisoria.",
+  "source": {
+    "name": "Buenos Aires City permit guides, El Cronista and Roomix",
+    "url": "https://buenosaires.gob.ar/tramites/como-habilitar-tu-local-comercial-en-la-ciudad",
+    "from_source": [
+      "permit steps",
+      "zoning check before the application",
+      "opening allowed with the provisional permit (El Cronista)",
+      "ranges for bathroom (2-4 weeks), floors (1-2 weeks) and painting (3-5 days), from Roomix home renovation figures"
+    ],
+    "assumed": [
+      "all other durations",
+      "likely values",
+      "40-day deadline",
+      "durations are working days",
+      "all other dependencies"
+    ],
+    "omitted": [
+      "final permit, about 30 days after filing: not needed to open",
+      "environmental certificate: part of the application"
+    ]
+  },
+  "plan": {
+    "deadline_days": 40,
+    "tasks": [
+      {
+        "id": "zoning",
+        "name": "Consulta de uso permitido",
+        "min": 1,
+        "likely": 1,
+        "max": 2,
+        "depends_on": [],
+        "aliases": ["uso", "permitid", "direccion", "cheque", "consulta"]
+      },
+      {
+        "id": "registration",
+        "name": "Inscripción en ARCA e Ingresos Brutos",
+        "min": 1,
+        "likely": 3,
+        "max": 7,
+        "depends_on": [],
+        "aliases": ["arca", "ingresos", "inscripcion", "papeler"]
+      },
+      {
+        "id": "lease",
+        "name": "Firma del alquiler del local",
+        "min": 3,
+        "likely": 5,
+        "max": 10,
+        "depends_on": [{"task": "zoning", "type": "FS"}],
+        "aliases": ["alquiler", "firma"]
+      },
+      {
+        "id": "bathroom",
+        "name": "Reforma del baño",
+        "min": 10,
+        "likely": 15,
+        "max": 20,
+        "depends_on": [{"task": "lease", "type": "FS"}],
+        "aliases": ["bano"]
+      },
+      {
+        "id": "floors",
+        "name": "Cambio de pisos",
+        "min": 5,
+        "likely": 7,
+        "max": 10,
+        "depends_on": [{"task": "bathroom", "type": "FS"}],
+        "aliases": ["piso"]
+      },
+      {
+        "id": "painting",
+        "name": "Pintura",
+        "min": 3,
+        "likely": 4,
+        "max": 5,
+        "depends_on": [{"task": "floors", "type": "FS"}],
+        "aliases": ["pint"]
+      },
+      {
+        "id": "fire_safety",
+        "name": "Declaración de autoprotección contra incendios",
+        "min": 2,
+        "likely": 4,
+        "max": 8,
+        "depends_on": [{"task": "lease", "type": "FS"}],
+        "aliases": ["incendio", "autoproteccion"]
+      },
+      {
+        "id": "application",
+        "name": "Presentación de la habilitación",
+        "min": 1,
+        "likely": 2,
+        "max": 4,
+        "depends_on": [{"task": "registration", "type": "FS"}, {"task": "fire_safety", "type": "FS"}],
+        "aliases": ["habilitacion", "present"]
+      },
+      {
+        "id": "opening",
+        "name": "Armado del local y apertura",
+        "min": 2,
+        "likely": 3,
+        "max": 5,
+        "depends_on": [{"task": "painting", "type": "FS"}, {"task": "application", "type": "FS"}],
+        "aliases": ["armar", "armado", "apertura", "abrir"]
+      }
+    ]
+  },
+  "examples": [
+    {
+      "id": "cafe-opening-ar-chat",
+      "style": "chat",
+      "country": "AR",
+      "author": "llm",
+      "missing": []
+    },
+    {
+      "id": "cafe-opening-ar-voice-missing",
+      "style": "voice",
+      "country": "AR",
+      "author": "llm",
+      "missing": [
+        "bathroom.duration"
+      ]
+    }
+  ]
+}
