@@ -1,0 +1,26 @@
+Tue Dec 29 00:11:18 -03 2026
+Chosen before opening the test set: adapter-final step 150 (lowest loss on held-back topics, best links on validation).
+Fixed: prompt without example, src/answers.py, src/links.py. One run per model.
+d60cd7fee447e7db847477d3f6ccc6a65e65785d3567d3ea6ef9b7c1484d6712  training/adapter-final-150/adapters.safetensors
+e494eefcb57faefc89f89d7a0a067032909fc63a0b53736bf63f9985db77e177  src/answers.py
+453f10a30af7263df1d03e5e96849a281b6f0e8cb2cbf44eb789efb97357f2f8  src/links.py
+a1ba451a9baa06d91f6f5ffd4b6298d739b1b9f7a3f6b8a1902bc598ba566306  src/score.py
+4071193aa62ee3a8c04ed9df3ae5675535da7f548ad363b6e6bd8d3c087bc51d  src/evaluate.py
+9c7eb0ff33bc2ed04ef8c87590fa3ed63ab30e35632b48c2089c0189c4ae67b7  data/heldout/descriptions/book-ar-formal.txt
+35bfe47b3c0cb8e390362cb9d7ef16c1c9120049b79398bb8bfa1d5ad3af5ef6  data/heldout/descriptions/cloud-uy-notes-missing.txt
+41b31065c8bf12ac5bb922b9aa5c5e079e7a5295922c6cc13f78a16276d3256d  data/heldout/descriptions/documentary-pe-chat.txt
+e6dff0a5f3dc31b7245859bf181475ee311d1b8f91d4ea4c685a68d5562c6f19  data/heldout/descriptions/kitchen-ar-voice-missing.txt
+eb84058e89a0011ba40bcf561eac14b3c9b49461c7344680ef9db9b7164d7632  data/heldout/descriptions/online-store-co-voice.txt
+fea98bbde0d4dde73872afb8ac91ce91ec4a99d15ad7305b4b29f877cb6eb261  data/heldout/descriptions/pool-ar-chat.txt
+3c0060d9663837db8f979e80ee8af04c871b82c0097adb308799af0da3e9d384  data/heldout/descriptions/race-mx-notes.txt
+1756cba206c26dfbb63e0d0d5371034a8a1190e39b36a2510e42f71153364146  data/heldout/descriptions/solar-mx-formal.txt
+cbd87488f07a47f4c009d0b2cc7f4b255db6d230664f5f8ed35e622f6dfcb103  data/heldout/descriptions/wedding-mx-chat-missing.txt
+326645f7ebdabae0bce4759d847c3e502b656b8f4c683e08c9e79c0e9f3b075f  data/heldout/descriptions/well-cl-formal-missing.txt
+Tue Dec 29 00:40:51 -03 2026
+SECOND use of the test set. Reason: the first model invented tasks in a two-task project (found with the card's example, not with test texts).
+Chosen before this run by the same rule: adapter-short step 150 (lowest loss on held-back topics).
+cd0803fd71d72f24aba2d4b93dc9ace2230fb1736cc5c0021803d22b0dcc182d  training/adapter-short-150/adapters.safetensors
+e494eefcb57faefc89f89d7a0a067032909fc63a0b53736bf63f9985db77e177  src/answers.py
+e405a2e4fa0fb69c3460fe784ef37614dbbc3d4fea034a6a8944aaece3b686ea  src/links.py
+a1ba451a9baa06d91f6f5ffd4b6298d739b1b9f7a3f6b8a1902bc598ba566306  src/score.py
+4071193aa62ee3a8c04ed9df3ae5675535da7f548ad363b6e6bd8d3c087bc51d  src/evaluate.py

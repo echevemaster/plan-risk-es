@@ -7,6 +7,8 @@ Tell it about your project in Spanish, the way you would tell a friend. It asks 
 
 Dataset: [echevemaster/plan-risk-es](https://huggingface.co/datasets/echevemaster/plan-risk-es) on Hugging Face.
 
+Fine-tuned model (experimental): [echevemaster/plan-risk-es-qwen3-1.7b-lora](https://huggingface.co/echevemaster/plan-risk-es-qwen3-1.7b-lora).
+
 ## Example
 
 > **Person:** Hasme un cronograma para cambiar las computadoras de la oficina en 2 meses
@@ -34,6 +36,8 @@ Tests do not need Ollama: `.venv/bin/python -m pytest`
 2. **A fix must be confirmed on new texts.** That rule was chosen by looking at errors, so it was run again on ten new projects with the prompt, scorer and texts frozen beforehand.
 3. **People rarely write a complete plan.** Among 20,446 real Spanish chats from WildChat-1M, a keyword filter and manual review found 2 messages with tasks and durations, and 12 conversations asking for a schedule without them. That is why the assistant asks questions.
 4. **The model takes the assistant's own questions for facts.** It now reads only the person's words, and code drops tasks, durations and orderings that do not appear there.
+5. **More of the same data did not help.** Fine-tuning a 1.7B model with 400 synthetic texts scored about the same on validation as with 100. The next version needs messages from real people.
+6. **Run your own quick start before publishing.** The scores looked good, but the example in the model card, a project of two tasks, made the model invent four more. No training text had fewer than four tasks.
 
 ## Results
 
@@ -61,6 +65,33 @@ Percentages, one run per model at temperature 0. Regenerate with `python -m src.
 | Dependencies, every relation set to FS by code (F1) | 63 / 69 | 75 / 80 | 89 / 88 |
 | Missing durations detected (of 5) | 3 / 3 | 2 / 3 | 5 / 5 |
 
+## Fine-tuned model
+
+A LoRA adapter for Qwen3-1.7B (4-bit), trained on a MacBook Air in about 20 minutes with 100 texts. Code builds each text from a random plan and phrases written by the author, so the correct answer is known. Same 10 test projects, no worked example, free-form JSON repaired by `src/answers.py` and `src/links.py`. Regenerate with `python -m src.report_tuned`.
+
+| | Original | First version | Published |
+|---|---|---|---|
+| Tasks (F1) | 69 | 84 | 88 |
+| Exact durations (%) | 16 | 77 | 85 |
+| Dependencies (F1) | 2 | 54 | 62 |
+| Missing durations detected (of 4) | 0 | 1 | 2 |
+| Plans without errors (of 10) | 0 | 0 | 0 |
+
+The published version was the second to use the test set, after the fix described in point 6. The demo still uses `qwen3.5:4b`, which is clearly better.
+
+To train it again on a Mac with Apple silicon:
+
+```bash
+uv venv --python 3.12 .venv-train
+uv pip install --python .venv-train/bin/python mlx-lm==0.32.2
+.venv/bin/python -m src.phrases 100   # writes training/train.jsonl and valid.jsonl
+.venv-train/bin/mlx_lm.lora --model mlx-community/Qwen3-1.7B-4bit --train --data training \
+  --iters 200 --batch-size 1 --num-layers 16 --learning-rate 1e-4 --max-seq-length 2048 \
+  --mask-prompt --grad-checkpoint --steps-per-eval 50 --val-batches -1 --save-every 50 --adapter-path training/adapter
+```
+
+The published weights are those of step 150, which had the lowest validation loss.
+
 ## Limitations
 
 - **All 22 texts were written by an LLM (Claude)** and no native speaker of each country has reviewed them. They are tidier than real messages.
@@ -78,7 +109,12 @@ Percentages, one run per model at temperature 0. Regenerate with `python -m src.
 | `src/evaluate.py`, `src/score.py`, `src/report.py` | Run a model, score it, print the tables |
 | `data/` | Validation texts and plans; `data/heldout/` holds the test set |
 | `results/` | Saved model answers; `heldout/FROZEN.txt` has the checksums taken before the test run (the code has changed since, the texts have not) |
-| `src/publish.py`, `dataset/README.md` | Build the Hugging Face folder in `dist/`. It uploads nothing |
+| `data/training/`, `src/phrases.py` | The author's phrases as templates, and the training text generator |
+| `src/training_data.py` | Random plans, and an earlier generator that used a local model (slow, few usable texts) |
+| `src/answers.py`, `src/links.py`, `src/names.py` | Read an answer, repair its links, compare task names |
+| `src/evaluate_tuned.py`, `src/report_tuned.py` | Run a model with mlx-lm and print the fine-tuning table |
+| `src/publish.py`, `dataset/README.md` | Build the dataset folder in `dist/`. It uploads nothing |
+| `src/publish_model.py`, `model/` | Build the model folder in `dist/`. It uploads nothing |
 | `docs/` | Sources, search for real data, and a writing guide for contributors |
 
 Evaluate a model:
@@ -90,6 +126,6 @@ Evaluate a model:
 
 ## Licence
 
-Code under [MIT](LICENSE). Texts, plans and annotations in `data/` under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code under [MIT](LICENSE). Texts, plans and annotations in `data/` under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The fine-tuned model is under Apache 2.0, like Qwen3.
 
-The code, texts and documentation were written with the help of Claude, an AI assistant.
+The code, texts and documentation were written with the help of Claude, an AI assistant. The author wrote the phrases used for training; Claude adapted them into templates.

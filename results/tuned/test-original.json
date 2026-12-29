@@ -1,0 +1,588 @@
+{
+ "model": "Qwen3-1.7B-4bit",
+ "set": "data/heldout",
+ "rows": [
+  {
+   "id": "book-ar-formal",
+   "country": "AR",
+   "seconds": 8.2,
+   "prediction": "{\n  \"deadline_days\": 65,\n  \"tasks\": [\n    {\n      \"name\": \"correction_de_espacio\",\n      \"min\": 10,\n      \"likely\": 15,\n      \"max\": 25\n    },\n    {\n      \"name\": \"diseño_tapa\",\n      \"min\": 7,\n      \"likely\": 10,\n      \"max\": 20\n    },\n    {\n      \"name\": \"maquetación\",\n      \"min\": 8,\n      \"likely\": 12,\n      \"max\": 20\n    },\n    {\n      \"name\": \"corrección_de_pruebas\",\n      \"min\": 5,\n      \"likely\": 8,\n      \"max\": 13\n    },\n    {\n      \"name\": \"trámite_isbn\",\n      \"min\": 2,\n      \"likely\": 3,\n      \"max\": 7\n    },\n    {\n      \"name\": \"impresión\",\n      \"min\": 10,\n      \"likely\": 15,\n      \"max\": 25\n    },\n    {\n      \"name\": \"campaña_de_prensa\",\n      \"min\": 5,\n      \"likely\": 9,\n      \"max\": 15\n    },\n    {\n      \"name\": \"distribución_en_librerías\",\n      \"min\": 3,\n      \"likely\": 5,\n      \"max\": 10\n    }\n  ],\n  \"depends_on\": [\n    {\n      \"task\": \"correction_de_espacio\",\n      \"type\": \"FF\"\n    },\n    {\n      \"task\": \"diseño_tapa\",\n      \"type\": \"FF\"\n    },\n    {\n      \"task\": \"maquetación\",\n      \"type\": \"FF\"\n    },\n    {\n      \"task\": \"corrección_de_pruebas\",\n      \"type\": \"FF\"\n    },\n    {\n      \"task\": \"trámite_isbn\",\n      \"type\": \"FF\"\n    },\n    {\n      \"task\": \"impresión\",\n      \"type\": \"FF\"\n    }\n  ]\n}",
+   "score": {
+    "plans": 1,
+    "exact": 0,
+    "deadline": 0,
+    "tasks": 8,
+    "tasks_predicted": 0,
+    "tasks_found": 0,
+    "durations": 0,
+    "links": 8,
+    "links_predicted": 0,
+    "links_found": 0,
+    "missing": 0,
+    "missing_detected": 0,
+    "invented": 0
+   }
+  },
+  {
+   "id": "cloud-uy-notes-missing",
+   "country": "UY",
+   "seconds": 7.9,
+   "prediction": "{\n  \"deadline_days\": 50,\n  \"tasks\": [\n    {\n      \"name\": \"Inventario de servidores\",\n      \"min\": 6,\n      \"likely\": 8,\n      \"max\": 10,\n      \"depends_on\": []\n    },\n    {\n      \"name\": \"Preparación del entorno en la nube\",\n      \"min\": 5,\n      \"likely\": 14,\n      \"max\": 14,\n      \"depends_on\": [\"Inventario de servidores\"]\n    },\n    {\n      \"name\": \"Plan de reversión\",\n      \"min\": 2,\n      \"likely\": 5,\n      \"max\": 5,\n      \"depends_on\": [\"Inventario de servidores\", \"Preparación del entorno en la nube\"]\n    },\n    {\n      \"name\": \"Migración piloto con un solo sistema\",\n      \"min\": 3,\n      \"likely\": 9,\n      \"max\": 9,\n      \"depends_on\": [\"Preparación del entorno en la nube\"]\n    },\n    {\n      \"name\": \"Migración de datos\",\n      \"min\": null,\n      \"likely\": null,\n      \"max\": null,\n      \"depends_on\": [\"Migración piloto con un solo sistema\"]\n    },\n    {\n      \"name\": \"Pruebas\",\n      \"min\": 5,\n      \"likely\": 12,\n      \"max\": 12,\n      \"depends_on\": [\"Migración de datos\"]\n    },\n    {\n      \"name\": \"Capacitación al personal\",\n      \"min\": 3,\n      \"likely\": 6,\n      \"max\": 6,\n      \"depends_on\": [\"Pruebas\"]\n    },\n    {\n      \"name\": \"Corte final\",\n      \"min\": 1,\n      \"likely\": 3,\n      \"max\": 3,\n      \"depends_on\": [\"Capacitación al personal\", \"Plan de reversión\", \"Pruebas\"]\n    }\n  ]\n}",
+   "score": {
+    "plans": 1,
+    "exact": 0,
+    "deadline": 0,
+    "tasks": 8,
+    "tasks_predicted": 0,
+    "tasks_found": 0,
+    "durations": 0,
+    "links": 9,
+    "links_predicted": 0,
+    "links_found": 0,
+    "missing": 1,
+    "missing_detected": 0,
+    "invented": 0
+   }
+  },
+  {
+   "id": "documentary-pe-chat",
+   "country": "PE",
+   "seconds": 6.4,
+   "prediction": {
+    "deadline_days": 60,
+    "tasks": [
+     {
+      "name": "Investigación y guion",
+      "min": 10,
+      "likely": 12,
+      "max": 16,
+      "depends_on": []
+     },
+     {
+      "name": "Permisos de locación",
+      "min": 6,
+      "likely": 8,
+      "max": 12,
+      "depends_on": []
+     },
+     {
+      "name": "Alquiler de cámaras",
+      "min": 4,
+      "likely": 5,
+      "max": 7,
+      "depends_on": []
+     },
+     {
+      "name": "Rodaje",
+      "min": 6,
+      "likely": 8,
+      "max": 14,
+      "depends_on": []
+     },
+     {
+      "name": "Edición",
+      "min": 15,
+      "likely": 20,
+      "max": 25,
+      "depends_on": []
+     },
+     {
+      "name": "Mezcla de sonido y corrección de color",
+      "min": 6,
+      "likely": 7,
+      "max": 9,
+      "depends_on": []
+     },
+     {
+      "name": "Subtítulos y copia final",
+      "min": 3,
+      "likely": 4,
+      "max": 5,
+      "depends_on": []
+     }
+    ]
+   },
+   "score": {
+    "plans": 1,
+    "exact": 0,
+    "deadline": 1,
+    "tasks": 8,
+    "tasks_predicted": 7,
+    "tasks_found": 7,
+    "durations": 1,
+    "links": 9,
+    "links_predicted": 0,
+    "links_found": 0,
+    "missing": 0,
+    "missing_detected": 0,
+    "invented": 0
+   }
+  },
+  {
+   "id": "kitchen-ar-voice-missing",
+   "country": "AR",
+   "seconds": 5.9,
+   "prediction": "{\n  \"deadline_days\": 26,\n  \"tasks\": [\n    {\n      \"name\": \"tirar todo abajo\",\n      \"min\": 3,\n      \"likely\": 4,\n      \"max\": 5,\n      \"depends_on\": []\n    },\n    {\n      \"name\": \"plomero\",\n      \"min\": 4,\n      \"likely\": 5,\n      \"max\": 7,\n      \"depends_on\": []\n    },\n    {\n      \"name\": \"electricista\",\n      \"min\": 3,\n      \"likely\": 3,\n      \"max\": 5,\n      \"depends_on\": []\n    },\n    {\n      \"name\": \"mesada\",\n      \"min\": 3,\n      \"likely\": 4,\n      \"max\": 5,\n      \"depends_on\": [\"plomero\", \"electricista\"]\n    },\n    {\n      \"name\": \"azulejos\",\n      \"min\": 3,\n      \"likely\": 4,\n      \"max\": 5,\n      \"depends_on\": [\"mesada\"]\n    },\n    {\n      \"name\": \"muebles\",\n      \"min\": 4,\n      \"likely\": 5,\n      \"max\": 6,\n      \"depends_on\": [\"azulejos\"]\n    },\n    {\n      \"name\": \"pintar\",\n      \"min\": 2,\n      \"likely\": 3,\n      \"max\": 4,\n      \"depends_on\": [\"muebles colgados\"]\n    }\n  ]\n}",
+   "score": {
+    "plans": 1,
+    "exact": 0,
+    "deadline": 0,
+    "tasks": 7,
+    "tasks_predicted": 0,
+    "tasks_found": 0,
+    "durations": 0,
+    "links": 7,
+    "links_predicted": 0,
+    "links_found": 0,
+    "missing": 1,
+    "missing_detected": 0,
+    "invented": 0
+   }
+  },
+  {
+   "id": "online-store-co-voice",
+   "country": "CO",
+   "seconds": 6.8,
+   "prediction": "{\n  \"deadline_days\": 24,\n  \"tasks\": [\n    {\n      \"name\": \"registro_en_la_cámara_de_comercio\",\n      \"min\": 3,\n      \"likely\": 3,\n      \"max\": 6,\n      \"depends_on\": []\n    },\n    {\n      \"name\": \"fotos_de_productos\",\n      \"min\": 5,\n      \"likely\": 5,\n      \"max\": 9,\n      \"depends_on\": []\n    },\n    {\n      \"name\": \"diseño_de_la_tienda\",\n      \"min\": 5,\n      \"likely\": 7,\n      \"max\": 12,\n      \"depends_on\": []\n    },\n    {\n      \"name\": \"catálogo\",\n      \"min\": 4,\n      \"likely\": 8,\n      \"max\": 10,\n      \"depends_on\": [\"fotos_de_productos\", \"diseño_de_la_tienda\"]\n    },\n    {\n      \"name\": \"pasarela_de_pagos\",\n      \"min\": 6,\n      \"likely\": 6,\n      \"max\": 15,\n      \"depends_on\": [\"registro_en_la_cámara_de_comercio\"]\n    },\n    {\n      \"name\": \"convenio_con_la_transportadora\",\n      \"min\": 3,\n      \"likely\": 5,\n      \"max\": 5,\n      \"depends_on\": []\n    },\n    {\n      \"name\": \"pruebas_de_compra\",\n      \"min\": 3,\n      \"likely\": 7,\n      \"max\": 8,\n      \"depends_on\": [\"catálogo\", \"pasarela_de_pagos\", \"convenio_con_la_transportadora\"]\n    }\n  ]\n}",
+   "score": {
+    "plans": 1,
+    "exact": 0,
+    "deadline": 0,
+    "tasks": 8,
+    "tasks_predicted": 0,
+    "tasks_found": 0,
+    "durations": 0,
+    "links": 8,
+    "links_predicted": 0,
+    "links_found": 0,
+    "missing": 0,
+    "missing_detected": 0,
+    "invented": 0
+   }
+  },
+  {
+   "id": "pool-ar-chat",
+   "country": "AR",
+   "seconds": 6.7,
+   "prediction": {
+    "deadline_days": 29,
+    "tasks": [
+     {
+      "name": "Cavado el pozo",
+      "min": 3,
+      "likely": 3,
+      "max": 6,
+      "depends_on": []
+     },
+     {
+      "name": "Armar los hierros",
+      "min": 4,
+      "likely": 4,
+      "max": 7,
+      "depends_on": []
+     },
+     {
+      "name": "Hormigón",
+      "min": 2,
+      "likely": 2,
+      "max": 4,
+      "depends_on": []
+     },
+     {
+      "name": "Curar el hormigón",
+      "min": 8,
+      "likely": 8,
+      "max": 10,
+      "depends_on": []
+     },
+     {
+      "name": "Revestimiento con venecitas",
+      "min": 6,
+      "likely": 6,
+      "max": 11,
+      "depends_on": []
+     },
+     {
+      "name": "Vereda de alrededor",
+      "min": 4,
+      "likely": 4,
+      "max": 9,
+      "depends_on": []
+     },
+     {
+      "name": "Filtrado",
+      "min": 2,
+      "likely": 2,
+      "max": 3,
+      "depends_on": []
+     },
+     {
+      "name": "Llenar y poner en marcha",
+      "min": 2,
+      "likely": 2,
+      "max": 3,
+      "depends_on": []
+     }
+    ]
+   },
+   "score": {
+    "plans": 1,
+    "exact": 0,
+    "deadline": 1,
+    "tasks": 8,
+    "tasks_predicted": 8,
+    "tasks_found": 7,
+    "durations": 0,
+    "links": 8,
+    "links_predicted": 0,
+    "links_found": 0,
+    "missing": 0,
+    "missing_detected": 0,
+    "invented": 0
+   }
+  },
+  {
+   "id": "race-mx-notes",
+   "country": "MX",
+   "seconds": 8.6,
+   "prediction": {
+    "deadline_days": 52,
+    "tasks": [
+     {
+      "name": "Ruta",
+      "min": 14,
+      "likely": 14,
+      "max": 14,
+      "depends_on": []
+     },
+     {
+      "name": "Permisos del municipio y Protección Civil",
+      "min": 14,
+      "likely": 14,
+      "max": 14,
+      "depends_on": []
+     },
+     {
+      "name": "Patrocinadores",
+      "min": 15,
+      "likely": 15,
+      "max": 15,
+      "depends_on": []
+     },
+     {
+      "name": "Inscripciones",
+      "min": 20,
+      "likely": 20,
+      "max": 20,
+      "depends_on": []
+     },
+     {
+      "name": "Playeras",
+      "min": 10,
+      "likely": 10,
+      "max": 10,
+      "depends_on": [
+       {
+        "task": "Playeras",
+        "type": "FF"
+       }
+      ]
+     },
+     {
+      "name": "Voluntarios",
+      "min": 8,
+      "likely": 8,
+      "max": 8,
+      "depends_on": [
+       {
+        "task": "Inscripciones",
+        "type": "SS"
+       }
+      ]
+     },
+     {
+      "name": "Entrega de kits",
+      "min": 2,
+      "likely": 2,
+      "max": 2,
+      "depends_on": [
+       {
+        "task": "Inscripciones",
+        "type": "SS"
+       }
+      ]
+     },
+     {
+      "name": "Montaje y carrera",
+      "min": 2,
+      "likely": 2,
+      "max": 2,
+      "depends_on": [
+       {
+        "task": "Entrega de kits",
+        "type": "FF"
+       },
+       {
+        "task": "Voluntarios",
+        "type": "FF"
+       }
+      ]
+     }
+    ]
+   },
+   "score": {
+    "plans": 1,
+    "exact": 0,
+    "deadline": 1,
+    "tasks": 8,
+    "tasks_predicted": 8,
+    "tasks_found": 8,
+    "durations": 0,
+    "links": 8,
+    "links_predicted": 5,
+    "links_found": 1,
+    "missing": 0,
+    "missing_detected": 0,
+    "invented": 0
+   }
+  },
+  {
+   "id": "solar-mx-formal",
+   "country": "MX",
+   "seconds": 7.0,
+   "prediction": {
+    "deadline_days": 48,
+    "tasks": [
+     {
+      "name": "Visita técnica",
+      "min": 1,
+      "likely": 2,
+      "max": 4,
+      "depends_on": []
+     },
+     {
+      "name": "Diseño y cotización",
+      "min": 3,
+      "likely": 5,
+      "max": 8,
+      "depends_on": []
+     },
+     {
+      "name": "Entrega de paneles e inversor",
+      "min": 9,
+      "likely": 10,
+      "max": 15,
+      "depends_on": []
+     },
+     {
+      "name": "Montaje de estructura",
+      "min": 2,
+      "likely": 3,
+      "max": 5,
+      "depends_on": []
+     },
+     {
+      "name": "Instalación de paneles",
+      "min": 2,
+      "likely": 4,
+      "max": 7,
+      "depends_on": []
+     },
+     {
+      "name": "Solicitud de contrato",
+      "min": 13,
+      "likely": 14,
+      "max": 18,
+      "depends_on": []
+     },
+     {
+      "name": "Cambio del medidor",
+      "min": 3,
+      "likely": 5,
+      "max": 12,
+      "depends_on": []
+     },
+     {
+      "name": "Encendido del sistema",
+      "min": 1,
+      "likely": 2,
+      "max": 7,
+      "depends_on": []
+     }
+    ]
+   },
+   "score": {
+    "plans": 1,
+    "exact": 0,
+    "deadline": 1,
+    "tasks": 8,
+    "tasks_predicted": 8,
+    "tasks_found": 8,
+    "durations": 6,
+    "links": 8,
+    "links_predicted": 0,
+    "links_found": 0,
+    "missing": 0,
+    "missing_detected": 0,
+    "invented": 0
+   }
+  },
+  {
+   "id": "wedding-mx-chat-missing",
+   "country": "MX",
+   "seconds": 6.4,
+   "prediction": {
+    "deadline_days": 47,
+    "tasks": [
+     {
+      "name": "Lista de invitados",
+      "min": 5,
+      "likely": 8,
+      "max": 10,
+      "depends_on": []
+     },
+     {
+      "name": "Apartar el salón",
+      "min": 10,
+      "likely": 15,
+      "max": 20,
+      "depends_on": []
+     },
+     {
+      "name": "Prueba del menú",
+      "min": 4,
+      "likely": 9,
+      "max": 12,
+      "depends_on": []
+     },
+     {
+      "name": "Imprimir invitaciones",
+      "min": 12,
+      "likely": 16,
+      "max": 18,
+      "depends_on": []
+     },
+     {
+      "name": "Repartir invitaciones",
+      "min": 10,
+      "likely": 15,
+      "max": 20,
+      "depends_on": []
+     },
+     {
+      "name": "Acomodar mesas",
+      "min": 3,
+      "likely": 5,
+      "max": 7,
+      "depends_on": []
+     },
+     {
+      "name": "Montaje y boda",
+      "min": 2,
+      "likely": 3,
+      "max": 5,
+      "depends_on": []
+     }
+    ]
+   },
+   "score": {
+    "plans": 1,
+    "exact": 0,
+    "deadline": 1,
+    "tasks": 8,
+    "tasks_predicted": 7,
+    "tasks_found": 7,
+    "durations": 0,
+    "links": 8,
+    "links_predicted": 0,
+    "links_found": 0,
+    "missing": 1,
+    "missing_detected": 0,
+    "invented": 0
+   }
+  },
+  {
+   "id": "well-cl-formal-missing",
+   "country": "CL",
+   "seconds": 6.2,
+   "prediction": {
+    "deadline_days": 35,
+    "tasks": [
+     {
+      "name": "traslado",
+      "min": 1,
+      "likely": 2,
+      "max": 4,
+      "depends_on": []
+     },
+     {
+      "name": "perforación",
+      "min": 7,
+      "likely": 10,
+      "max": 18,
+      "depends_on": []
+     },
+     {
+      "name": "entubado",
+      "min": 6,
+      "likely": 8,
+      "max": 14,
+      "depends_on": []
+     },
+     {
+      "name": "limpieza",
+      "min": 1,
+      "likely": 2,
+      "max": 3,
+      "depends_on": []
+     },
+     {
+      "name": "prueba de bombeo",
+      "min": 2,
+      "likely": 3,
+      "max": 5,
+      "depends_on": []
+     },
+     {
+      "name": "envío de muestra",
+      "min": 3,
+      "likely": 4,
+      "max": 7,
+      "depends_on": []
+     },
+     {
+      "name": "informe y entrega",
+      "min": 1,
+      "likely": 2,
+      "max": 4,
+      "depends_on": []
+     }
+    ]
+   },
+   "score": {
+    "plans": 1,
+    "exact": 0,
+    "deadline": 1,
+    "tasks": 8,
+    "tasks_predicted": 7,
+    "tasks_found": 6,
+    "durations": 6,
+    "links": 9,
+    "links_predicted": 0,
+    "links_found": 0,
+    "missing": 1,
+    "missing_detected": 0,
+    "invented": 0
+   }
+  }
+ ],
+ "total": {
+  "tasks_f1": 0.6935483870967742,
+  "durations": 0.16455696202531644,
+  "dependencies_f1": 0.022988505747126436,
+  "deadline": 0.6,
+  "missing_detected": 0.0,
+  "invented": 0.0,
+  "exact_plans": 0.0
+ }
+}
