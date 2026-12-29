@@ -1,0 +1,82 @@
+{
+  "after": [
+    "Cuando termine de {A}, me pongo a {B}.",
+    "Apenas termine de {A}, ahí sí podemos {B}.",
+    "Vamos a {B} recién cuando terminemos de {A}.",
+    "Una vez que terminemos de {A}, ahí empezamos a {B}."
+  ],
+  "after_both": [
+    "Hasta que no terminemos de {A} y de {C}, no podemos {B}.",
+    "Apenas terminemos de {A} y de {C}, ahí sí podemos {B}.",
+    "Para {B} necesitamos terminar de {A} y de {C}.",
+    "Tenemos que tener listas las dos cosas, {A} y {C}, para poder {B}."
+  ],
+  "free": [
+    "Con {A} podemos arrancar de una vez.",
+    "Lo de {A} lo podemos empezar de una.",
+    "Con {A} podemos arrancar ya mismo.",
+    "Lo de {A} lo podemos empezar al tiro."
+  ],
+  "start_start": [
+    "Apenas empecemos a {A}, podemos ir empezando a {B}.",
+    "A medida que vayamos avanzando con {A}, podemos ir empezando a {B}.",
+    "Ni bien arranquemos a {A}, podemos ir empezando a {B}.",
+    "Apenas partamos con {A}, podemos empezar a {B} en paralelo."
+  ],
+  "finish_finish": [
+    "Podemos ir adelantando lo de {B}, pero no podemos terminar hasta que terminemos de {A}.",
+    "Podemos ir avanzando con lo de {B}, pero para terminar necesitamos que esté listo lo de {A}.",
+    "Podemos ir empezando a {B}, pero eso no lo podemos cerrar hasta que terminemos de {A}."
+  ],
+  "duration": [
+    "{T} nos puede tomar unos {N}, {MIN} si todo sale bien y {MAX} si se complica.",
+    "{T} se nos puede ir en unos {N}, por ahí {MIN} si todo sale bien o {MAX} si se demora.",
+    "Para {T} calculale {N}, {MIN} con suerte y {MAX} si se complica.",
+    "A {T} le echaría unos {N}, {MIN} si sale todo bien y {MAX} si se nos alarga."
+  ],
+  "duration_no_min": [
+    "{T} nos puede tomar {N}, {MAX} si se complica.",
+    "Para {T} calculale {N}, {MAX} si se nos alarga."
+  ],
+  "duration_eso": [
+    "Eso nos puede tomar unos {N}, {MIN} si todo sale bien y {MAX} si se complica.",
+    "Eso se nos puede ir en unos {N}, por ahí {MIN} si todo sale bien o {MAX} si se demora.",
+    "Calculale {N}, {MIN} con suerte y {MAX} si se complica.",
+    "Yo le echaría unos {N}, {MIN} si sale todo bien y {MAX} si se nos alarga."
+  ],
+  "unknown": [
+    "Todavía no tengo idea de cuánto se puede tardar {T}.",
+    "Aún no sabemos cuánto se nos puede demorar {T}.",
+    "Todavía no tenemos muy claro cuánto nos puede llevar {T}.",
+    "Por ahora no tenemos claro cuánto se va a demorar {T}."
+  ],
+  "unknown_eso": [
+    "Todavía no tengo idea de cuánto se puede tardar eso.",
+    "Aún no sabemos cuánto se nos puede demorar eso.",
+    "Eso todavía no tenemos muy claro cuánto nos puede llevar."
+  ],
+  "deadline": [
+    "Para hacer todo eso estamos hablando de {N} hábiles.",
+    "Eso en total nos tomaría {N} hábiles.",
+    "Calculale {N} hábiles para tener todo listo.",
+    "Tenemos {N} hábiles para sacar todo esto adelante."
+  ],
+  "open": [
+    "Mira, la cosa es así.",
+    "Vea, la idea sería esta.",
+    "A ver, te cuento cómo sería.",
+    "Mira, el tema es el siguiente.",
+    "Bueno, te explico.",
+    "A ver, la cuestión es esta.",
+    "Te cuento un poco cómo viene la mano."
+  ],
+  "close": [
+    "Bueno, cualquier cosa me avisas.",
+    "Listo, quedamos pendientes.",
+    "Dale, avisame cualquier cosa.",
+    "Ya, me cuentas cómo lo ves.",
+    "Bueno, entonces quedamos así.",
+    "Cualquier cosa vamos hablando.",
+    "Listo, coordinamos sobre la marcha."
+  ]
+}
