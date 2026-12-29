@@ -5,10 +5,9 @@ duration the person did not say, and does all the calculations.
 """
 
 import re
-from os.path import commonprefix
 
 from src.evaluate import SCHEMA, chat, messages
-from src.score import _normalise
+from src.names import _hits, _key, _reaches, _strip_accents
 from src.simulate import DURATION_KEYS, simulate_plan
 
 MODEL = "qwen3.5:4b"
@@ -39,42 +38,6 @@ def said_numbers(text):
         for low, high in re.findall(rf"\b{number}(?:\s*(?:a|o|y|-)\s*{number})?\s+{unit}\b", text):
             found |= {value(w) * days for w in (low, high) if w}
     return found
-
-
-def _strip_accents(text):
-    return text.translate(str.maketrans("áéíóúü", "aeiouu"))
-
-
-def _key(name):
-    """Names made only of words the normaliser drops, such as "A", keep their own text."""
-    return _normalise(name) or name.strip().lower()
-
-
-def _reaches(links, start, goal):
-    stack, seen = [start], set()
-    while stack:
-        node = stack.pop()
-        if node == goal:
-            return True
-        if node not in seen:
-            seen.add(node)
-            stack += links[node]
-    return False
-
-
-def _same_word(word, heard):
-    if len(word) < 4:
-        return heard == word
-    if len(heard) == 4 and len(word) > 4 and heard not in ("pero", "para", "como"):
-        return heard[:3] == word[:3]  # mudo, mudanza
-    shared = len(commonprefix([word, heard]))
-    return shared >= 4 and 2 * shared >= max(len(word), len(heard))
-
-
-def _hits(name, text):
-    """How many words of the name are in the text, whatever their ending (mudanza, mudarme)."""
-    words, heard = _key(name).split(), _normalise(text).split() + _strip_accents(text.lower()).split()
-    return sum(any(_same_word(w, h) for h in heard) for w in words)
 
 
 def _mentioned(name, text):
