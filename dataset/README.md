@@ -31,6 +31,8 @@ Project descriptions in Latin American Spanish, each paired with its correct pla
 
 Code, evaluation and a local demo: [github.com/echevemaster/plan-risk-es](https://github.com/echevemaster/plan-risk-es)
 
+Fine-tuned model, experimental: [plan-risk-es-qwen3-1.7b-lora](https://huggingface.co/echevemaster/plan-risk-es-qwen3-1.7b-lora). It was trained on separate synthetic texts, not on this dataset.
+
 ## The task
 
 Given `text`, produce `plan`. The schedule and its risk are not part of the answer: once the plan is right, code can compute the critical path and a Monte Carlo simulation.
